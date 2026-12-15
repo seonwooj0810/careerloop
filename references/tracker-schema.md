@@ -48,7 +48,7 @@
 | `latest_stage_date` | String | `stage_history`의 마지막 항목의 `date`. |
 | `previous_ids` | Array | 이 지원의 이전 id 목록. 이름이 바뀐 경우에만 존재합니다. |
 
-## applications/&lt;application_id&gt;.json
+## applications/<application_id>.json
 
 ```json
 {
@@ -73,7 +73,7 @@
 }
 ```
 
-## contacts/&lt;company-slug&gt;.json
+## contacts/<company-slug>.json
 
 ```json
 {

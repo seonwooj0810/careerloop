@@ -1,6 +1,6 @@
 # CareerLoop
 
-AI 기반 구직 동반자입니다. 리크루터, 커리어 코치, 리버스 리크루터, 시장 분석가의 기능을 하나로 담았고, 지원 결과를 되먹임해 무엇이 나에게 효과가 있는지 학습합니다.
+AI 기반 구직 동반자입니다. 이력서, 지원 관리, 면접 준비, 오퍼 평가를 한곳에서 다루고, 지원 결과를 되먹임해 무엇이 나에게 효과가 있는지 학습합니다.
 
 > **English:** CareerLoop is an AI job-search companion for Claude. It tracks applications, tailors résumés and cover letters from your own verified experience, prepares interviews, evaluates offers, and learns from outcomes which experiences and messages work for you. Output language is Korean.
 
@@ -10,7 +10,7 @@ CareerLoop는 구직 활동 전체를 한곳에서 관리합니다.
 - 구조화된 경험 라이브러리(Library of Experiences)로 목표에 맞춘 이력서를 만듭니다
 - 모든 이력서를 ATS 시스템에 맞게 점수화하고 최적화합니다
 - 모든 지원 건을 전체 단계 이력과 함께 추적합니다
-- 내 역량과 결과 이력을 기준으로 채용 기회의 순위를 매깁니다
+- 오퍼를 시장 데이터와 내 상황에 비춰 평가합니다
 - 헛된 격려가 아니라 솔직하고 정직한 평가를 제공합니다
 
 핵심 차별점은 모든 지원 결과가 시스템에 되먹임된다는 점입니다. 시간이 지나면 어떤 경험 단위, 이력서 변형, 소통 스타일이 나에게 실제로 효과가 있는지 학습합니다.
@@ -19,22 +19,16 @@ CareerLoop는 구직 활동 전체를 한곳에서 관리합니다.
 
 ## 예시 출력
 
-가상 인물(김테스트)로 실행한 `/careerloop:daily-schedule` 결과의 일부입니다.
+가상 인물로 실행한 `/careerloop:follow-up` 결과의 일부입니다.
 
 ```
-CareerLoop — Daily Brief [2026-10-17]
+후속 조치 대기열 — 2026-10-17
+심각 0건 · 초과 1건 · 임박 1건
 
-파이프라인
-  지원 완료        1
-  전화 스크리닝    0
-  면접             0
-  오퍼             0
-
-후속 조치 기한     0건 기한 초과 (바나나페이먼츠 후속 확인 예정일: 10/20)
-오늘의 미팅        예정 없음
+🟡 바나나페이먼츠 — 백엔드 엔지니어 (23일 경과 · 응답 기간 21일)
+   마지막 활동: 지원 완료. 리크루터에게 짧은 확인 메일을 보낼 시점입니다.
+🟢 체리커머스 — 서버 개발자 후속 시점: 10/20
 ```
-
----
 
 ## 시작하기
 
@@ -46,15 +40,15 @@ CareerLoop — Daily Brief [2026-10-17]
 
 | 명령 | 하는 일 |
 |---|---|
-| `/careerloop:launch` | 구직 폴더, 프로필, 경험 라이브러리, 지원 트래커를 만들고 연동을 확인합니다 |
-| `/careerloop:search-jobs` | 목표 직무에 맞는 공고를 찾아 순위를 매깁니다 |
-| `/careerloop:tailor-resume` | 경험 라이브러리에서 직무별 이력서를 조립합니다 |
-| `/careerloop:cover-letter` | 내 말투로 자기소개서 초안을 씁니다 |
-| `/careerloop:track-application` | 지원 건과 단계 이력을 기록합니다 |
-| `/careerloop:prep-interview` | 회사 맥락과 단계별 예상 질문으로 면접을 준비합니다 |
-| `/careerloop:evaluate-offer` | 오퍼를 시장 데이터와 내 기준으로 평가합니다 |
-| `/careerloop:pipeline-status` | 전체 지원 현황을 표로 보여 주는 페이지를 만듭니다 |
-| `/careerloop:daily-schedule` | 후속 조치와 오늘 할 일을 정리한 일일 브리프를 만듭니다 |
+| `/careerloop:launch` | 구직 폴더, 프로필, 경험 라이브러리, 지원 트래커, 말투 프로필을 만들고 연동을 확인합니다 |
+| `/careerloop:tailor-resume` | 경험 라이브러리에서 직무별 이력서를 조립하고 ATS 점수를 매깁니다 |
+| `/careerloop:cover-letter` | 내 말투로 자기소개서를 씁니다 |
+| `/careerloop:track-application` | 지원, 단계, 연락처, 면접, 오퍼, 결과를 기록합니다 |
+| `/careerloop:follow-up` | 회사별 응답 기간으로 후속 조치 대상을 고르고 메시지를 씁니다 |
+| `/careerloop:prep-interview` | 단계별 예상 질문과 답변 스토리로 면접을 준비합니다 |
+| `/careerloop:evaluate-offer` | 오퍼를 시장 데이터와 내 상황으로 평가합니다 |
+| `/careerloop:pipeline-status` | 전체 지원 현황을 표로 정리합니다 |
+| `/careerloop:pattern-analysis` | 지원 결과로 효과 있는 경험과 직무를 찾아 가중치를 갱신합니다 |
 
 ## 데이터 처리
 
