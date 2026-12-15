@@ -1,18 +1,6 @@
 ---
 name: event-radar
-description: "지역·광역·전국·해외 범위의 네트워킹 이벤트를 ROI 등급과 발표 기회 표시와 함께 찾아줍니다. networking-strategist를 호출합니다. 트리거 예: \"event radar\", \"upcoming conferences\", \"networking events near me\", \"meetups for my role\", \"events this quarter\" (이벤트 레이더, 다가오는 컨퍼런스, 근처 네트워킹 행사, 내 직무 밋업, 이번 분기 이벤트)."
-triggers:
-  - "event radar"
-  - "upcoming conferences"
-  - "networking events near me"
-  - "meetups for my role"
-  - "events this quarter"
-  - "/careerloop:event-radar"
-  - "이벤트 레이더"
-  - "예정된 컨퍼런스"
-  - "내 근처 네트워킹 행사"
-  - "내 직무 밋업"
-  - "이번 분기 행사"
+description: "지역·광역·전국·해외 범위의 네트워킹 이벤트를 ROI 등급과 발표 기회 표시와 함께 찾아줍니다. networking-strategist를 호출합니다. 트리거 예: \\\"event radar\\\", \\\"upcoming conferences\\\", \\\"networking events near me\\\", \\\"meetups for my role\\\", \\\"events this quarter\\\" (이벤트 레이더, 다가오는 컨퍼런스, 근처 네트워킹 행사, 내 직무 밋업, 이번 분기 이벤트)."
 ---
 
 > **구직 폴더(`{user_dir}`) 확인:** 먼저 현재 작업 디렉터리에서 `CareerLoop/` 폴더(또는 한 단계 위·아래)를 찾아 그 폴더가 들어 있는 디렉터리를 `{user_dir}`로 쓴다. 홈 디렉터리 전체를 검색하지 않는다. 작업 디렉터리에서 찾지 못하면 사용자에게 경로를 묻고, 그래도 없으면 `/careerloop:launch`를 안내한다.

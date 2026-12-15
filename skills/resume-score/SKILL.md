@@ -1,35 +1,13 @@
 ---
 name: resume-score
-description: >
-  resume를 job description에 대해 ATS 키워드 일치, 서식 준수, 서사 강도 기준으로
-  점수화한다. 사용자가 tailoring을 명시적으로 요청하지 않고 resume와 job
-  description을 함께 공유하거나, 점수를 명시적으로 요청할 때 작동한다.
-  /careerloop:resume-score로도 호출할 수 있다.
-triggers:
-  - "/resume-score"
-  - "score my resume"
-  - "score this resume"
-  - "how does my resume score"
-  - "check my resume against"
-  - "rate my resume"
-  - "evaluate my resume"
-  - "ATS score"
-  - "how does this resume match"
-  - "resume check"
-  - "how well does my resume match"
-  - "이력서 점수"
-  - "이력서 점수 매겨줘"
-  - "이력서 평가해줘"
-  - "ATS 점수"
-  - "이력서가 공고와 얼마나 맞는지"
-  - "이력서 채점"
+description: "resume를 job description에 대해 ATS 키워드 일치, 서식 준수, 서사 강도 기준으로 점수화한다. 사용자가 tailoring을 명시적으로 요청하지 않고 resume와 job description을 함께 공유하거나, 점수를 명시적으로 요청할 때 작동한다. /careerloop:resume-score로도 호출할 수 있다."
 ---
 
 > **구직 폴더(`{user_dir}`) 확인:** 먼저 현재 작업 디렉터리에서 `CareerLoop/` 폴더(또는 한 단계 위·아래)를 찾아 그 폴더가 들어 있는 디렉터리를 `{user_dir}`로 쓴다. 홈 디렉터리 전체를 검색하지 않는다. 작업 디렉터리에서 찾지 못하면 사용자에게 경로를 묻고, 그래도 없으면 `/careerloop:launch`를 안내한다.
 
 resume를 job description에 대해 점수화한다. 솔직해야 한다. 낮은 점수는 완곡하게 돌려 말할 대상이 아니라 유용한 정보다.
 
-콘텐츠 규칙은 프로젝트 지침(AGENTS.md / CLAUDE.md)이 이 스킬보다 우선한다. resume가 이미 뒷받침하지 않는 키워드, 수치, 주장은 추가하라고 권하지 않는다.
+콘텐츠 규칙은 프로젝트 지침 문서이 이 스킬보다 우선한다. resume가 이미 뒷받침하지 않는 키워드, 수치, 주장은 추가하라고 권하지 않는다.
 
 점수화 분석은 `resume-coach` 에이전트를 호출해 수행한다.
 

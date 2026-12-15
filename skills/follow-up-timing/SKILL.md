@@ -1,21 +1,6 @@
 ---
 name: follow-up-timing
-description: >
-  트래커 상태를 바탕으로 오퍼 평가와 후속 조치 시점을 알려주는 상시 알림입니다.
-  활성 오퍼가 있는데 OfferContext가 아직 만들어지지 않았다면 사용자에게
-  evaluate-offer 실행을 안내합니다. 트리거 예: "offer evaluation due",
-  "i have an offer", "offer deadline", "offer evaluation" (오퍼 평가 시점,
-  오퍼를 받았어요, 오퍼 마감일, 오퍼 평가).
-triggers:
-  - "offer evaluation due"
-  - "i have an offer"
-  - "offer deadline"
-  - "offer evaluation"
-  - "/careerloop:follow-up-timing"
-  - "오퍼 평가 필요"
-  - "오퍼를 받았어요"
-  - "오퍼 마감일"
-  - "오퍼 마감이 언제야"
+description: "트래커 상태를 바탕으로 오퍼 평가와 후속 조치 시점을 알려주는 상시 알림입니다. 활성 오퍼가 있는데 OfferContext가 아직 만들어지지 않았다면 사용자에게 evaluate-offer 실행을 안내합니다. 트리거 예: \"offer evaluation due\", \"i have an offer\", \"offer deadline\", \"offer evaluation\" (오퍼 평가 시점, 오퍼를 받았어요, 오퍼 마감일, 오퍼 평가)."
 ---
 
 > **구직 폴더(`{user_dir}`) 확인:** 먼저 현재 작업 디렉터리에서 `CareerLoop/` 폴더(또는 한 단계 위·아래)를 찾아 그 폴더가 들어 있는 디렉터리를 `{user_dir}`로 쓴다. 홈 디렉터리 전체를 검색하지 않는다. 작업 디렉터리에서 찾지 못하면 사용자에게 경로를 묻고, 그래도 없으면 `/careerloop:launch`를 안내한다.

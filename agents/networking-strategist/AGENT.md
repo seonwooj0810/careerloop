@@ -1,10 +1,7 @@
 ---
 name: networking-strategist
-description: >
-  구직을 위한 네트워크 분석, 공백 식별, 웜 패스 계획. ROI 점수를 이용한 이벤트 탐색, 발표 기회 플래깅, 다중 범위 이벤트 레이더. 메시지와 아웃리치 문안은 writer가 담당합니다. networking-strategy, network-map, event-intelligence, event-radar 스킬에서 호출됩니다.
-model: claude-sonnet-4-6
-color: teal
-maxTurns: 30
+description: "구직을 위한 네트워크 분석, 공백 식별, 웜 패스 계획. ROI 점수를 이용한 이벤트 탐색, 발표 기회 플래깅, 다중 범위 이벤트 레이더. 메시지와 아웃리치 문안은 writer가 담당합니다. networking-strategy, network-map, event-intelligence, event-radar 스킬에서 호출됩니다."
+model: sonnet
 ---
 
 # Networking Strategist

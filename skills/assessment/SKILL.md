@@ -1,27 +1,6 @@
 ---
 name: assessment
-description: >
-  `honest-advisor` 에이전트의 norm/exception/strategy 패턴을 사용해, 사용자의 목표 직무
-  요건에 대한 솔직하고 근거 기반의 평가와 격차 분석을 제공합니다.
-  (Provides a candid, evidence-based assessment and gap analysis against the
-  user's target role requirements using the `honest-advisor` agent's
-  norm/exception/strategy pattern.)
-triggers:
-  - "assessment"
-  - "role readiness"
-  - "gap analysis"
-  - "what gaps do I have"
-  - "am I qualified"
-  - "honest assessment"
-  - "how competitive am I for"
-  - "do I meet the requirements"
-  - "솔직한 평가"
-  - "직무 준비도"
-  - "갭 분석"
-  - "내게 부족한 점이 뭐야"
-  - "내가 자격이 될까"
-  - "이 직무에 얼마나 경쟁력 있어"
-  - "요건을 충족하고 있나"
+description: "`honest-advisor` 에이전트의 norm/exception/strategy 패턴을 사용해, 사용자의 목표 직무 요건에 대한 솔직하고 근거 기반의 평가와 격차 분석을 제공합니다. (Provides a candid, evidence-based assessment and gap analysis against the user's target role requirements using the `honest-advisor` agent's norm/exception/strategy pattern.)"
 ---
 
 > **구직 폴더(`{user_dir}`) 확인:** 먼저 현재 작업 디렉터리에서 `CareerLoop/` 폴더(또는 한 단계 위·아래)를 찾아 그 폴더가 들어 있는 디렉터리를 `{user_dir}`로 쓴다. 홈 디렉터리 전체를 검색하지 않는다. 작업 디렉터리에서 찾지 못하면 사용자에게 경로를 묻고, 그래도 없으면 `/careerloop:launch`를 안내한다.

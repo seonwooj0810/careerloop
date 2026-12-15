@@ -1,25 +1,6 @@
 ---
 name: daily-schedule
-description: "일일 스케줄러에서 실행됩니다. 정기 운영 브리프(파이프라인 다이제스트, 기한이 지난 후속 조치, 면접 컨텍스트, 오늘 해당 시 조건부 면접 전 브리프, 시장 요약, 액션 프롬프트)를 전달합니다. “오늘 면접 브리프” 같은 요청은 당일 면접 준비 부분만 집중 실행합니다. Runs on the daily scheduler. Delivers the routine operating brief (pipeline digest, overdue follow-ups, interview context, conditional pre-interview brief for today, market summary, and action prompts). A day-of-interview request triggers a focused prep slice only. 트리거 예시(Trigger phrases): \"daily job search brief\", \"careerloop daily digest\", \"pipeline summary for my applications\", \"morning job search summary\", \"run my daily career brief\", \"morning brief before my interview\", \"interviews today brief\", \"what do I need for my interviews today\", \"day of interview brief\", \"일일 구직 브리프\", \"오늘의 파이프라인 요약\", \"오늘 면접 브리프\", \"오늘 면접에 필요한 것\", \"면접 당일 브리프\"."
-triggers:
-  - "daily job search brief"
-  - "careerloop daily digest"
-  - "pipeline summary for my applications"
-  - "morning job search summary"
-  - "run my daily career brief"
-  - "/daily-schedule"
-  - "/careerloop:daily-schedule"
-  - "morning brief before my interview"
-  - "interviews today brief"
-  - "what do I need for my interviews today"
-  - "day of interview brief"
-  - "오늘의 구직 브리프"
-  - "데일리 브리프"
-  - "파이프라인 요약해줘"
-  - "아침 구직 요약"
-  - "오늘 면접 브리프"
-  - "오늘 면접 준비할 것 알려줘"
-  - "면접 당일 브리프"
+description: "일일 스케줄러에서 실행됩니다. 정기 운영 브리프(파이프라인 다이제스트, 기한이 지난 후속 조치, 면접 컨텍스트, 오늘 해당 시 조건부 면접 전 브리프, 시장 요약, 액션 프롬프트)를 전달합니다. “오늘 면접 브리프” 같은 요청은 당일 면접 준비 부분만 집중 실행합니다. Runs on the daily scheduler. Delivers the routine operating brief (pipeline digest, overdue follow-ups, interview context, conditional pre-interview brief for today, market summary, and action prompts). A day-of-interview request triggers a focused prep slice only. 트리거 예시(Trigger phrases): \\\"daily job search brief\\\", \\\"careerloop daily digest\\\", \\\"pipeline summary for my applications\\\", \\\"morning job search summary\\\", \\\"run my daily career brief\\\", \\\"morning brief before my interview\\\", \\\"interviews today brief\\\", \\\"what do I need for my interviews today\\\", \\\"day of interview brief\\\", \\\"일일 구직 브리프\\\", \\\"오늘의 파이프라인 요약\\\", \\\"오늘 면접 브리프\\\", \\\"오늘 면접에 필요한 것\\\", \\\"면접 당일 브리프\\\"."
 ---
 
 > **구직 폴더(`{user_dir}`) 확인:** 먼저 현재 작업 디렉터리에서 `CareerLoop/` 폴더(또는 한 단계 위·아래)를 찾아 그 폴더가 들어 있는 디렉터리를 `{user_dir}`로 쓴다. 홈 디렉터리 전체를 검색하지 않는다. 작업 디렉터리에서 찾지 못하면 사용자에게 경로를 묻고, 그래도 없으면 `/careerloop:launch`를 안내한다.

@@ -1,23 +1,6 @@
 ---
 name: story-retrieval
-description: >
-  면접 준비 및 모의 면접 워크플로를 위해 CareerLoop/StoryCorpus.json에서 역량과 잘 맞는 소수의 면접 스토리만
-  가져옵니다. 적합도가 가장 높은 스토리만 반환하므로, 원본 저널 전체를 불러오지 않고도 모델이 STAR 답변으로 확장할 수
-  있습니다. 다음과 같은 요청에 사용합니다: "retrieve interview stories", "find stories for this interview",
-  "story retrieval", "pull stories for competency", "면접 스토리 찾아줘", "이 면접에 쓸 스토리 가져와줘".
-  (Retrieves a small, competency-matched subset of interview stories from
-  CareerLoop/StoryCorpus.json for prep and mock interview workflows.
-  Returns only the highest-fit stories so the model can expand into STAR
-  responses without loading full raw journals.)
-triggers:
-  - "retrieve interview stories"
-  - "find stories for this interview"
-  - "story retrieval"
-  - "pull stories for competency"
-  - "면접 스토리 찾아줘"
-  - "이 면접에 쓸 스토리 가져와줘"
-  - "스토리 검색"
-  - "역량별 스토리 불러와줘"
+description: "면접 준비 및 모의 면접 워크플로를 위해 CareerLoop/StoryCorpus.json에서 역량과 잘 맞는 소수의 면접 스토리만 가져옵니다. 적합도가 가장 높은 스토리만 반환하므로, 원본 저널 전체를 불러오지 않고도 모델이 STAR 답변으로 확장할 수 있습니다. 다음과 같은 요청에 사용합니다: \"retrieve interview stories\", \"find stories for this interview\", \"story retrieval\", \"pull stories for competency\", \"면접 스토리 찾아줘\", \"이 면접에 쓸 스토리 가져와줘\". (Retrieves a small, competency-matched subset of interview stories from CareerLoop/StoryCorpus.json for prep and mock interview workflows. Returns only the highest-fit stories so the model can expand into STAR responses without loading full raw journals.)"
 ---
 
 > **구직 폴더(`{user_dir}`) 확인:** 먼저 현재 작업 디렉터리에서 `CareerLoop/` 폴더(또는 한 단계 위·아래)를 찾아 그 폴더가 들어 있는 디렉터리를 `{user_dir}`로 쓴다. 홈 디렉터리 전체를 검색하지 않는다. 작업 디렉터리에서 찾지 못하면 사용자에게 경로를 묻고, 그래도 없으면 `/careerloop:launch`를 안내한다.

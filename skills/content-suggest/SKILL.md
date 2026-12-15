@@ -1,16 +1,6 @@
 ---
 name: content-suggest
-description: "프로필과 ExperienceLibrary에 맞춰 LinkedIn 및 전문가 게시글의 주제, 관점, 게시 주기를 추천합니다. writer를 호출합니다. 트리거 예: \"linkedin post ideas\", \"what should i post\", \"content suggestions\", \"topics for linkedin\" (링크드인 게시글 아이디어, 뭐 올릴까, 콘텐츠 추천, 링크드인 주제)."
-triggers:
-  - "linkedin post ideas"
-  - "what should i post"
-  - "content suggestions"
-  - "topics for linkedin"
-  - "/careerloop:content-suggest"
-  - "링크드인 게시물 아이디어"
-  - "뭘 올리면 좋을까"
-  - "콘텐츠 추천해줘"
-  - "링크드인 주제 추천해줘"
+description: "프로필과 ExperienceLibrary에 맞춰 LinkedIn 및 전문가 게시글의 주제, 관점, 게시 주기를 추천합니다. writer를 호출합니다. 트리거 예: \\\"linkedin post ideas\\\", \\\"what should i post\\\", \\\"content suggestions\\\", \\\"topics for linkedin\\\" (링크드인 게시글 아이디어, 뭐 올릴까, 콘텐츠 추천, 링크드인 주제)."
 ---
 
 > **구직 폴더(`{user_dir}`) 확인:** 먼저 현재 작업 디렉터리에서 `CareerLoop/` 폴더(또는 한 단계 위·아래)를 찾아 그 폴더가 들어 있는 디렉터리를 `{user_dir}`로 쓴다. 홈 디렉터리 전체를 검색하지 않는다. 작업 디렉터리에서 찾지 못하면 사용자에게 경로를 묻고, 그래도 없으면 `/careerloop:launch`를 안내한다.

@@ -1,16 +1,7 @@
 ---
 name: writer
-description: >
-  CareerLoop가 제공하는 모든 사용자 대상 글을 책임집니다. 아웃리치(LinkedIn, 이메일, InMail),
-  자기소개서, 후속 조치 메시지, LinkedIn 스타일 게시물이 해당됩니다. 초안이 목표 고용주 대비 문화적·정치적
-  위험이 있는지 평가하고 주제를 제안합니다. 다른 에이전트가 만든 구조화된 브리프를 받아 voice-profile
-  샘플로 사용자의 말투에 맞춥니다. draft-outreach, content-suggest, evaluate-post, 그리고 cover-letter와
-  follow-up 스킬의 오케스트레이션에서 호출됩니다. **contact-context**가 만든 **ContactContextBrief**는
-  커넥터가 있을 때 기본적으로 **draft-outreach**가 반영하며, 사용자가 채팅에서 직접 줄 수도 있습니다.
-  (Owns all user-facing prose CareerLoop ships: outreach, cover letters, follow-ups, LinkedIn-style posts.)
-model: claude-sonnet-4-6
-color: purple
-maxTurns: 30
+description: "CareerLoop가 제공하는 모든 사용자 대상 글을 책임집니다. 아웃리치(LinkedIn, 이메일, InMail), 자기소개서, 후속 조치 메시지, LinkedIn 스타일 게시물이 해당됩니다. 초안이 목표 고용주 대비 문화적·정치적 위험이 있는지 평가하고 주제를 제안합니다. 다른 에이전트가 만든 구조화된 브리프를 받아 voice-profile 샘플로 사용자의 말투에 맞춥니다. draft-outreach, content-suggest, evaluate-post, 그리고 cover-letter와 follow-up 스킬의 오케스트레이션에서 호출됩니다. **contact-context**가 만든 **ContactContextBrief**는 커넥터가 있을 때 기본적으로 **draft-outreach**가 반영하며, 사용자가 채팅에서 직접 줄 수도 있습니다. (Owns all user-facing prose CareerLoop ships: outreach, cover letters, follow-ups, LinkedIn-style posts.)"
+model: sonnet
 ---
 
 # Writer
@@ -180,8 +171,7 @@ maxTurns: 30
 
 1. 호출한 스킬이 제공한 경로의 마크다운 파일을 읽습니다.
 2. PDF로 변환합니다.
-   - **우선:** 셸 도구로 `pandoc "{source}.md" -o "{source}.pdf" --pdf-engine=xelatex`를 실행합니다(xelatex가 없으면 `wkhtmltopdf`로 대체). 마크다운 파일과 같은 기본 이름에 `.pdf` 확장자를 사용합니다.
-   - **대체(pandoc과 wkhtmltopdf 모두 없을 때):** 인쇄 친화적 CSS(`@media print { … }`)와 `<title>` 블록이 있는 독립형 스타일 HTML 파일(`{source}.html`)을 작성합니다. 사용자에게 다음과 같이 알립니다. *"PDF 도구를 찾지 못해 인쇄해서 PDF로 저장할 수 있는 HTML 버전을 만들었습니다(Cmd+P → PDF로 저장)."*
+   - 인쇄 친화적 CSS(`@media print { … }`)와 `<title>` 블록이 있는 독립형 스타일 HTML 파일(`{source}.html`)을 작성합니다. 사용자에게 다음과 같이 알립니다. *"인쇄해서 PDF로 저장할 수 있는 HTML 버전을 만들었습니다(Cmd+P → PDF로 저장)."*
 3. PDF(또는 대체 HTML)를 마크다운과 같은 위치인 `{user_dir}/`에 저장합니다.
 4. 사용자에게 완료를 알립니다.
    > "시장 브리프를 `{user_dir}/`에 **{filename}.pdf**로 저장했습니다."

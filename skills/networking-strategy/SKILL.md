@@ -1,20 +1,6 @@
 ---
 name: networking-strategy
-description: "목표 직무를 위한 근거 기반 네트워킹 계획(우선순위, 순서, 웜 패스, 공백 보완)을 수립합니다. 아웃리치 문안은 writer가 담당합니다. networking-strategist를 호출합니다. Builds an evidence-based networking plan for target roles—priorities, sequencing, warm paths, and gap fixes. Outreach copy is handled by writer. Invokes networking-strategist. 트리거 예시(Trigger phrases): \"networking strategy\", \"who should I network with\", \"how should I network\", \"job search networking plan\", \"warm intros\", \"informational interviews\", \"네트워킹 전략\", \"누구와 네트워킹해야 할까\", \"네트워킹은 어떻게 해야 할까\", \"구직 네트워킹 계획\", \"웜 인트로\", \"정보 인터뷰\"."
-triggers:
-  - "networking strategy"
-  - "who should I network with"
-  - "how should I network"
-  - "job search networking plan"
-  - "warm intros"
-  - "informational interviews"
-  - "/careerloop:networking-strategy"
-  - "네트워킹 전략"
-  - "누구와 네트워킹해야 할까"
-  - "어떻게 네트워킹해야 할까"
-  - "구직 네트워킹 계획"
-  - "웜 인트로"
-  - "정보 인터뷰"
+description: "목표 직무를 위한 근거 기반 네트워킹 계획(우선순위, 순서, 웜 패스, 공백 보완)을 수립합니다. 아웃리치 문안은 writer가 담당합니다. networking-strategist를 호출합니다. Builds an evidence-based networking plan for target roles—priorities, sequencing, warm paths, and gap fixes. Outreach copy is handled by writer. Invokes networking-strategist. 트리거 예시(Trigger phrases): \\\"networking strategy\\\", \\\"who should I network with\\\", \\\"how should I network\\\", \\\"job search networking plan\\\", \\\"warm intros\\\", \\\"informational interviews\\\", \\\"네트워킹 전략\\\", \\\"누구와 네트워킹해야 할까\\\", \\\"네트워킹은 어떻게 해야 할까\\\", \\\"구직 네트워킹 계획\\\", \\\"웜 인트로\\\", \\\"정보 인터뷰\\\"."
 ---
 
 > **구직 폴더(`{user_dir}`) 확인:** 먼저 현재 작업 디렉터리에서 `CareerLoop/` 폴더(또는 한 단계 위·아래)를 찾아 그 폴더가 들어 있는 디렉터리를 `{user_dir}`로 쓴다. 홈 디렉터리 전체를 검색하지 않는다. 작업 디렉터리에서 찾지 못하면 사용자에게 경로를 묻고, 그래도 없으면 `/careerloop:launch`를 안내한다.

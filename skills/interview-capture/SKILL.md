@@ -1,37 +1,15 @@
 ---
 name: interview-capture
-description: >
-  옵트인 방식의 면접 후 캡처: 사용자 본인의 오디오(사용자 오디오만)를 전사하고,
-  구조화된 핵심 내용을 추출하여 tracker.json을 갱신합니다. 고용주 정책 경고는
-  한 번만 표시하며, 관할권/보관 기간은 스펙 §13.1을 따릅니다. 사용 가능한 경우
-  로컬 mcp-transcribe MCP(Whisper 파일 STT)를 사용합니다. 에이전트가 아니라 도구와
-  track-application 패턴을 조율하는 스킬입니다. /careerloop:interview-capture로도
-  호출할 수 있습니다. Opt-in post-interview capture: transcribe the user's own
-  audio (user audio only), extract structured takeaways, and update tracker.json.
-  Triggers: "capture my interview", "transcribe my interview notes",
-  "log interview from audio", "interview audio capture", "면접 녹음 캡처",
-  "면접 메모 전사", "오디오로 면접 기록".
-triggers:
-  - "/interview-capture"
-  - "/careerloop:interview-capture"
-  - "capture my interview"
-  - "transcribe my interview notes"
-  - "log interview from audio"
-  - "interview audio capture"
-  - "면접 기록해줘"
-  - "면접 녹음 정리"
-  - "면접 오디오 기록"
-  - "면접 녹취 전사해줘"
-  - "녹음 파일로 면접 기록 남겨줘"
+description: "옵트인 방식의 면접 후 기록: 사용자가 붙여넣은 본인 측 면접 전사본이나 메모에서 구조화된 핵심 내용을 추출해 지원 기록을 갱신합니다. 고용주 정책 경고는 한 번만 표시합니다. 오디오를 직접 전사하지 않습니다. /careerloop:interview-capture로 호출합니다."
 ---
 
 > **구직 폴더(`{user_dir}`) 확인:** 먼저 현재 작업 디렉터리에서 `CareerLoop/` 폴더(또는 한 단계 위·아래)를 찾아 그 폴더가 들어 있는 디렉터리를 `{user_dir}`로 쓴다. 홈 디렉터리 전체를 검색하지 않는다. 작업 디렉터리에서 찾지 못하면 사용자에게 경로를 묻고, 그래도 없으면 `/careerloop:launch`를 안내한다.
 
-## 범위 (§13.1)
+## 범위
 
 - **사용자 오디오만.** 적절한 동의와 제품 범위 없이 고용주 측 음성을 캡처하거나 전사하지 않습니다. 그것은 계속 **범위 밖**입니다.
 - **옵트인:** 사용자가 오디오로 캡처/기록하라고 **명시적으로** 요청하거나 **`/careerloop:interview-capture`**를 실행했을 때**만** 이 스킬을 실행합니다.
-- **고용주 정책 경고(1회):** 일부 고용주는 면접 녹음을 **일절** 금지합니다. 첫 캡처 세션 전에 스펙 **§13.1**의 경고를 보여주고 확인(acknowledgment)을 받습니다. 다음 내용을 **`{user_dir}/CareerLoop/interview-capture-settings.json`**에 저장합니다.
+- **고용주 정책 경고(1회):** 일부 고용주는 면접 녹음을 **일절** 금지합니다. 첫 캡처 세션 전에 아래 경고를 보여주고 확인(acknowledgment)을 받습니다. 다음 내용을 **`{user_dir}/CareerLoop/interview-capture-prefs.json`**에 저장합니다.
 
 ```json
 {
@@ -43,7 +21,7 @@ triggers:
 
 **`employer_warning_acknowledged`**가 이미 **true**이면 전체 경고를 반복하지 않고, 한 줄 리마인더만 남깁니다.
 
-- **보관 기간 / 관할권:** 스펙에 따라 GDPR/CCPA 관점으로 설명할 때 **`profile.md`**의 `location`을 사용합니다. 불분명하면 어떤 보관 기준을 적용할지 한 번만 묻고, 답을 **`interview-capture-settings.json`**에 **`retention_note`**로 저장합니다.
+- **보관 기간 / 관할권:** GDPR/CCPA 관점으로 설명할 때 **`profile.md`**의 `location`을 사용합니다. 불분명하면 어떤 보관 기준을 적용할지 한 번만 묻고, 답을 **`interview-capture-prefs.json`**에 **`retention_note`**로 저장합니다.
 
 ## 워크플로
 
@@ -55,30 +33,20 @@ triggers:
 
 ### 2. 옵트인 및 경고
 
-- **`interview-capture-settings.json`**이 없거나 **`employer_warning_acknowledged`**가 false이면 **고용주 정책 경고**를 출력하고, 사용자가 확인하면 설정 파일을 작성합니다.
+- **`interview-capture-prefs.json`**이 없거나 **`employer_warning_acknowledged`**가 false이면 **고용주 정책 경고**를 출력하고, 사용자가 확인하면 설정 파일을 작성합니다.
 - 사용자가 이번 세션의 캡처에 **옵트인**하지 않았다면 오디오를 처리하기 전에 확인합니다.
 
 ### 3. 지원 건 매칭
 
 기록할 면접에 해당하는 **`application_id`**(또는 회사 + 직무)를 식별합니다. `tracker.json` → `applications[]`에서 `id`로 매칭하고, 실패하면 각 행의 `previous_ids`로 대체 매칭합니다. 매칭된 행의 `detail_file`, `contacts_file`, `application` 레이블을 보관해 둡니다. 5단계의 쓰기에 세 가지가 모두 필요합니다. 알 수 없으면 트래커를 갱신하기 전에 먼저 묻습니다.
 
-### 4. 전사 (STT)
+### 4. 면접 기록 확보
 
-다음 순서로 전사본을 확보합니다. 어느 단계에서도 전사본을 지어내지 **않습니다**.
+다음 순서로 면접 기록 텍스트를 확보합니다. 어느 단계에서도 기록을 지어내지 **않습니다**.
 
-1. **사용자가 이미 전사본을 가지고 있음** — 그것을 사용합니다. 전사는 완전히 건너뜁니다.
-2. **녹음 오디오 파일이 있고 `mcp-transcribe`가 아직 설치되지 않음** — `/careerloop:setup-transcribe` 실행을 제안합니다. 이 명령은 사용자가 터미널을 쓰지 않아도 설치와 등록을 해 줍니다. 사용자가 거절하면 3번 항목으로 넘어갑니다.
-3. **녹음 오디오 파일 + `mcp-transcribe` MCP 사용 가능** — 정상 경로입니다. **`transcribe_file`**을 호출합니다.
-   - 매칭된 트래커 행에서 실행 시점에 구성한 **`initial_prompt`**를 전달합니다. 회사, 직무, `contacts_file`의 면접관 이름과 함께 발화될 가능성이 있는 제품, 프로젝트, 약어를 포함합니다. 사용자 본인의 데이터로 구성하며, 공개 저장소로 배포되는 이 스킬에 실제 이름을 절대 하드코딩하지 않습니다. 트래커에 없는 공통 용어는 서버의 gitignore 처리된 `vocabulary.local.json`에 두고 `vocabulary_group`으로 선택할 수 있습니다.
-   - 이것은 선택 사항이 아닙니다. 없으면 Whisper가 낯선 고유명사를 심하게 왜곡합니다. 벤더 이름은 흔한 영어 단어로, 성은 다른 성으로 바뀝니다.
-   - 이전 호출이 실패한 경우에만 먼저 **`backend_info`**를 호출합니다. 이 호출은 잘못된 파일과 로드된 적 없는 백엔드를 구분해 줍니다.
-4. **녹음 오디오 파일이 있고 MCP가 없으며 사용자가 설치를 거절함** — 세션 샌드박스에서 `faster-whisper`로 전사합니다. 최종 사용할 모델로 한 번만 수행합니다.
-   - `medium.en`, `compute_type="int8"`, `cpu_threads=<nproc>`. 코어 2개에서 대략 실시간의 2배 속도입니다. 25분 녹음에 약 11분을 예상하고, 트래커와 준비 브리프 파일을 읽는 동안 백그라운드에서 시작합니다.
-   - **`vad_filter=False`.** VAD는 무음 경계에서 발화를 잘라냅니다. 실제 23분짜리 스크리닝에서 프로세스에 대한 면접관의 답변을 포함해 약 28초를 조용히 제거했습니다.
-   - `initial_prompt`는 3번 항목과 똑같이 구성합니다.
-   - 더 작은 모델로 먼저 정찰용으로 돌린 뒤 더 큰 모델로 다시 돌리지 **않습니다**. 소요 시간만 두 배가 되고 남는 결과가 없습니다.
-5. **녹음 대신 라이브 구두 요약** — 사용자가 업로드하지 않고 말로 설명하길 원하면 라이브 마이크 도구가 필요합니다. `mcp-transcribe`에는 의도적으로 그 기능이 없습니다. 사용자에게 휴대폰이나 Mac으로 녹음한 뒤 파일 경로를 알려달라고 요청합니다.
-6. **사용 가능한 것이 없음** — 붙여넣은 전사본을 요청합니다.
+1. **사용자가 이미 전사본이나 메모를 가지고 있음** — 붙여넣거나 파일 경로로 받은 텍스트를 그대로 사용합니다.
+2. **녹음 오디오 파일만 있음** — 이 플러그인은 오디오를 직접 전사하지 않습니다. 휴대폰이나 Mac의 받아쓰기·전사 기능으로 만든 텍스트를 붙여넣어 달라고 요청합니다.
+3. **기록이 없음** — 기억나는 질문, 답변, 분위기를 말로 정리해 달라고 요청하고 그 내용을 기록으로 씁니다.
 
 **화자 분리(Diarization):** 이 백엔드들은 어느 것도 화자를 구분해 주지 않습니다. 내용으로 발화를 귀속시킵니다. 질문하는 쪽인지 답하는 쪽인지, 자기 언급, 이름, 방언과 관용구 단서 등을 활용하고, 확신이 낮은 구간은 조용히 추측하지 말고 대괄호로 표시합니다.
 

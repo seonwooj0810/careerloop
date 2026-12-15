@@ -1,25 +1,6 @@
 ---
 name: mine-stories
-description: >
-  원본 소스(일지, PKM 노트, 디브리프, 이력서 및 관련 문서)에서 면접 스토리 후보를
-  추출해 CareerLoop/StoryCorpus.json을 구축하고 갱신합니다. 일회성/오프라인
-  전처리로 실행되며, {user_dir}에서 새 소스 파일이 감지되면 증분 갱신으로도 실행됩니다.
-  (Builds and refreshes CareerLoop/StoryCorpus.json by extracting interview
-  story candidates from raw sources (journals, PKM notes, debriefs, resumes,
-  and related documents). Runs as a one-time/offline preprocessing pass and as
-  an incremental refresh when new source files are detected in {user_dir}.)
-triggers:
-  - "mine stories"
-  - "extract interview stories"
-  - "build story corpus"
-  - "refresh story corpus"
-  - "index my journal for interview stories"
-  - "update story corpus"
-  - "스토리 마이닝"
-  - "면접 스토리 추출해줘"
-  - "스토리 코퍼스 만들어줘"
-  - "스토리 코퍼스 갱신해줘"
-  - "일지에서 면접 스토리 색인해줘"
+description: "원본 소스(일지, PKM 노트, 디브리프, 이력서 및 관련 문서)에서 면접 스토리 후보를 추출해 CareerLoop/StoryCorpus.json을 구축하고 갱신합니다. 일회성/오프라인 전처리로 실행되며, {user_dir}에서 새 소스 파일이 감지되면 증분 갱신으로도 실행됩니다. (Builds and refreshes CareerLoop/StoryCorpus.json by extracting interview story candidates from raw sources (journals, PKM notes, debriefs, resumes, and related documents). Runs as a one-time/offline preprocessing pass and as an incremental refresh when new source files are detected in {user_dir}.)"
 ---
 
 > **구직 폴더(`{user_dir}`) 확인:** 먼저 현재 작업 디렉터리에서 `CareerLoop/` 폴더(또는 한 단계 위·아래)를 찾아 그 폴더가 들어 있는 디렉터리를 `{user_dir}`로 쓴다. 홈 디렉터리 전체를 검색하지 않는다. 작업 디렉터리에서 찾지 못하면 사용자에게 경로를 묻고, 그래도 없으면 `/careerloop:launch`를 안내한다.

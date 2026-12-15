@@ -1,37 +1,6 @@
 ---
 name: salary-research
-description: >
-  Apify best-job-search 액터를 사용해 특정 직무와 지역의 실시간 보상 데이터를 가져옵니다. 연봉 정보가 있는 공고를
-  최대 연봉 순으로 정렬한 마크다운 표와 보상 범위 요약(최소, 최대, 중앙값)을 반환합니다. 오퍼 평가, 직무 타기팅,
-  명시적 요청 등 어떤 맥락에서든 보상이 언급되면 실행됩니다. 다음과 같은 요청에 사용합니다: "what's the salary for",
-  "what does a [role] make", "salary range for", "benchmark my salary", "is this offer competitive",
-  "이 직무 연봉이 얼마야?", "연봉 시세 알려줘", "이 오퍼 경쟁력 있어?".
-  (Pulls live compensation data for a role and location using the Apify
-  best-job-search actor. Returns a markdown table of salary-bearing listings
-  sorted by maximum salary, plus a compensation range summary (min, max,
-  median). Fires when compensation is mentioned in any context — offer
-  evaluation, role targeting, or explicit request.)
-triggers:
-  - "what's the salary for"
-  - "what does a [role] make"
-  - "salary range for"
-  - "how much do [role]s earn"
-  - "compensation for"
-  - "benchmark my salary"
-  - "what should I be making"
-  - "market rate for"
-  - "salary data"
-  - "pay range for"
-  - "is this offer competitive"
-  - "what are [role]s paid"
-  - "이 직무 연봉이 얼마야"
-  - "연봉 범위 알려줘"
-  - "연봉 조사"
-  - "보수 수준 알려줘"
-  - "내 연봉 벤치마크해줘"
-  - "얼마를 받아야 할까"
-  - "시장 연봉 시세"
-  - "이 오퍼 연봉 경쟁력 있어"
+description: "Apify best-job-search 액터를 사용해 특정 직무와 지역의 실시간 보상 데이터를 가져옵니다. 연봉 정보가 있는 공고를 최대 연봉 순으로 정렬한 마크다운 표와 보상 범위 요약(최소, 최대, 중앙값)을 반환합니다. 오퍼 평가, 직무 타기팅, 명시적 요청 등 어떤 맥락에서든 보상이 언급되면 실행됩니다. 다음과 같은 요청에 사용합니다: \"what's the salary for\", \"what does a [role] make\", \"salary range for\", \"benchmark my salary\", \"is this offer competitive\", \"이 직무 연봉이 얼마야?\", \"연봉 시세 알려줘\", \"이 오퍼 경쟁력 있어?\". (Pulls live compensation data for a role and location using the Apify best-job-search actor. Returns a markdown table of salary-bearing listings sorted by maximum salary, plus a compensation range summary (min, max, median). Fires when compensation is mentioned in any context — offer evaluation, role targeting, or explicit request.)"
 ---
 
 Apify MCP 서버를 통해 특정 직무와 지역의 실시간 연봉 데이터를 가져와 구조화된 보상 요약을 반환합니다.
@@ -118,10 +87,10 @@ Apify 제공 데이터 · {오늘 날짜} · 공고 {n}건
 
 | 직무명 | 회사 | 지역 | 리모트 | 최소 | 최대 | 플랫폼 |
 |---|---|---|---|---|---|---|
-| [title](platform_url) | company_name | location | ✓ / — | $salary_minimum | $salary_maximum | platform |
+| [title](platform_url) | company_name | location | ✓ / — | {salary_minimum} | {salary_maximum} | platform |
 ```
 
-- 연봉 값은 `$XXXk`(예: `$145k`) 형식으로 쓰고, 원본이 정확한 값을 제공하면 `$XXX,XXX`를 사용합니다. `salary_currency` 필드를 사용하며, USD가 아니면 통화 코드를 표시합니다(예: `£85k`).
+- 연봉 값은 `XXXk 달러`(예: `145k 달러`) 형식으로 쓰고, 원본이 정확한 값을 제공하면 `XXX,XXX 달러`를 사용합니다. `salary_currency` 필드를 사용하며, USD가 아니면 통화 코드를 표시합니다(예: `£85k`).
 - 레코드의 `salary_minimum` 또는 `salary_maximum`이 null이면 `—`를 표시합니다.
 - `is_remote`가 true이면 ✓, 아니면 —를 표시합니다.
 - 직무명에 `platform_url`을 하이퍼링크로 삽입합니다.
@@ -133,9 +102,9 @@ Apify 제공 데이터 · {오늘 날짜} · 공고 {n}건
 
 ```
 ### 보상 범위
-- **하한:** $XXXk  (결과 전체에서 가장 낮은 salary_minimum)
-- **중앙값:** $XXXk  (salary_maximum 값의 중앙값, max가 null이면 salary_minimum 사용)
-- **상한:** $XXXk  (결과 전체에서 가장 높은 salary_maximum)
+- **하한:** XXXk 달러  (결과 전체에서 가장 낮은 salary_minimum)
+- **중앙값:** XXXk 달러  (salary_maximum 값의 중앙값, max가 null이면 salary_minimum 사용)
+- **상한:** XXXk 달러  (결과 전체에서 가장 높은 salary_maximum)
 - **통화:** USD (혼재 시 그 사실을 표기)
 - **산정 기준:** 전체 {total}건 중 연봉 데이터가 있는 {n}건
 ```

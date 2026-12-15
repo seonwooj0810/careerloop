@@ -1,20 +1,6 @@
 ---
 name: compare-offers
-description: >
-  오퍼 단계에 있는 여러 활성 지원 건을 보상, 직무 적합성, 시나리오별 리스크, 커리어 궤적 정합성 기준으로 나란히 비교합니다. 솔직한 순위를 제시하고 협상 핸드오프를 안내합니다.
-  Compares multiple active offer-stage applications with side-by-side
-  compensation, role fit, scenario-specific risk, and trajectory alignment.
-  Produces an honest ranking and prompts negotiation handoff.
-triggers:
-  - "compare offers"
-  - "compare job offers"
-  - "which offer should i take"
-  - "side by side offer comparison"
-  - "/careerloop:compare-offers"
-  - "오퍼 비교해줘"
-  - "여러 오퍼 비교"
-  - "어느 오퍼를 받아야 할까"
-  - "오퍼 나란히 비교해줘"
+description: "오퍼 단계에 있는 여러 활성 지원 건을 보상, 직무 적합성, 시나리오별 리스크, 커리어 궤적 정합성 기준으로 나란히 비교합니다. 솔직한 순위를 제시하고 협상 핸드오프를 안내합니다. Compares multiple active offer-stage applications with side-by-side compensation, role fit, scenario-specific risk, and trajectory alignment. Produces an honest ranking and prompts negotiation handoff."
 ---
 
 > **구직 폴더(`{user_dir}`) 확인:** 먼저 현재 작업 디렉터리에서 `CareerLoop/` 폴더(또는 한 단계 위·아래)를 찾아 그 폴더가 들어 있는 디렉터리를 `{user_dir}`로 쓴다. 홈 디렉터리 전체를 검색하지 않는다. 작업 디렉터리에서 찾지 못하면 사용자에게 경로를 묻고, 그래도 없으면 `/careerloop:launch`를 안내한다.

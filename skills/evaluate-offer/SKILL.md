@@ -1,26 +1,6 @@
 ---
 name: evaluate-offer
-description: >
-  채용 오퍼(job offer)를 재직 중/무직 상황별 시나리오에 맞춰 솔직하게 평가합니다. 직무 적합성, 역량 활용도 분석,
-  시장 벤치마크 기반 보상 공정성, 협상에 쓸 수 있는 레버리지 포인트를 다루며, 이후 협상/비교 단계에서 쓸 수 있도록
-  OfferContext를 저장합니다. 다음과 같은 요청에 사용합니다: "evaluate my job offer", "should i take this offer",
-  "offer evaluation", "이 오퍼 평가해줘", "오퍼 받아야 할까?", "오퍼 검토해줘".
-  (Provides honest, scenario-aware evaluation of a job offer (employed vs
-  unemployed context), including role fit, utilization analysis, compensation
-  fairness using market benchmarks, and negotiation-readiness leverage points.
-  Persists OfferContext for downstream negotiation/comparison.)
-triggers:
-  - "evaluate my job offer"
-  - "should i take this offer"
-  - "offer evaluation"
-  - "help me evaluate an offer"
-  - "job offer assessment"
-  - "/careerloop:evaluate-offer"
-  - "오퍼 평가해줘"
-  - "이 오퍼 받아야 할까"
-  - "오퍼 평가"
-  - "오퍼 판단 도와줘"
-  - "채용 제안 평가"
+description: "채용 오퍼(job offer)를 재직 중/무직 상황별 시나리오에 맞춰 솔직하게 평가합니다. 직무 적합성, 역량 활용도 분석, 시장 벤치마크 기반 보상 공정성, 협상에 쓸 수 있는 레버리지 포인트를 다루며, 이후 협상/비교 단계에서 쓸 수 있도록 OfferContext를 저장합니다. 다음과 같은 요청에 사용합니다: \"evaluate my job offer\", \"should i take this offer\", \"offer evaluation\", \"이 오퍼 평가해줘\", \"오퍼 받아야 할까?\", \"오퍼 검토해줘\". (Provides honest, scenario-aware evaluation of a job offer (employed vs unemployed context), including role fit, utilization analysis, compensation fairness using market benchmarks, and negotiation-readiness leverage points. Persists OfferContext for downstream negotiation/comparison.)"
 ---
 
 > **구직 폴더(`{user_dir}`) 확인:** 먼저 현재 작업 디렉터리에서 `CareerLoop/` 폴더(또는 한 단계 위·아래)를 찾아 그 폴더가 들어 있는 디렉터리를 `{user_dir}`로 쓴다. 홈 디렉터리 전체를 검색하지 않는다. 작업 디렉터리에서 찾지 못하면 사용자에게 경로를 묻고, 그래도 없으면 `/careerloop:launch`를 안내한다.

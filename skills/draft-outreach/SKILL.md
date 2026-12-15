@@ -1,18 +1,6 @@
 ---
 name: draft-outreach
 description: "사용자의 의도와 networking-strategist 핸드오프(선택)를 바탕으로 바로 보낼 수 있는 아웃리치 문안(LinkedIn, 이메일, InMail)을 작성합니다. writer를 호출합니다. 메일/캘린더 커넥터가 있으면 contact-context와 ContactContextBrief를 통해 이전 커뮤니케이션 이력을 기본으로 반영하며, 사용자가 건너뛰거나 수신자가 지정되지 않은 일반/콜드 메시지인 경우는 예외입니다. Produces send-ready outreach copy (LinkedIn, email, InMail) from user intent and optional networking-strategist handoffs. Invokes writer. Prior communication history is folded in by default when mail/calendar connectors exist via contact-context and ContactContextBrief."
-triggers:
-  - "draft outreach"
-  - "write a linkedin message"
-  - "cold email to"
-  - "connection request note"
-  - "inmail draft"
-  - "/careerloop:draft-outreach"
-  - "아웃리치 초안"
-  - "링크드인 메시지 써줘"
-  - "콜드 메일 써줘"
-  - "연결 요청 메모 써줘"
-  - "인메일 초안 써줘"
 ---
 
 > **구직 폴더(`{user_dir}`) 확인:** 먼저 현재 작업 디렉터리에서 `CareerLoop/` 폴더(또는 한 단계 위·아래)를 찾아 그 폴더가 들어 있는 디렉터리를 `{user_dir}`로 쓴다. 홈 디렉터리 전체를 검색하지 않는다. 작업 디렉터리에서 찾지 못하면 사용자에게 경로를 묻고, 그래도 없으면 `/careerloop:launch`를 안내한다.

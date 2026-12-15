@@ -1,23 +1,6 @@
 ---
 name: mock-interview
-description: >
-  설정 가능한 모드(guided, random, adaptive), 단계(recruiter, hiring manager, technical, panel, executive, final), 분위기(supportive부터 bored까지)로 모의 면접 세션을 시작합니다. 모드나 분위기를 생략하면 시스템이 기본값을 선택하고 알려줍니다. interview-coach에 위임합니다. 텍스트 전용입니다. /careerloop:mock-interview로도 호출할 수 있습니다.
-  Starts a mock interview session with configurable mode (guided, random,
-  adaptive), stage (recruiter, hiring manager, technical, panel, executive,
-  final), and vibe (supportive through bored). If mode or vibe are omitted,
-  the system selects defaults and announces them. Delegates to interview-coach.
-  Text-only. Also invocable via /careerloop:mock-interview.
-triggers:
-  - "/mock-interview"
-  - "/careerloop:mock-interview"
-  - "mock interview"
-  - "practice interview"
-  - "run a mock interview"
-  - "interview practice"
-  - "모의 면접"
-  - "면접 연습"
-  - "모의 면접 해줘"
-  - "면접 연습하고 싶어요"
+description: "설정 가능한 모드(guided, random, adaptive), 단계(recruiter, hiring manager, technical, panel, executive, final), 분위기(supportive부터 bored까지)로 모의 면접 세션을 시작합니다. 모드나 분위기를 생략하면 시스템이 기본값을 선택하고 알려줍니다. interview-coach에 위임합니다. 텍스트 전용입니다. /careerloop:mock-interview로도 호출할 수 있습니다. Starts a mock interview session with configurable mode (guided, random, adaptive), stage (recruiter, hiring manager, technical, panel, executive, final), and vibe (supportive through bored). If mode or vibe are omitted, the system selects defaults and announces them. Delegates to interview-coach. Text-only. Also invocable via /careerloop:mock-interview."
 ---
 
 > **구직 폴더(`{user_dir}`) 확인:** 먼저 현재 작업 디렉터리에서 `CareerLoop/` 폴더(또는 한 단계 위·아래)를 찾아 그 폴더가 들어 있는 디렉터리를 `{user_dir}`로 쓴다. 홈 디렉터리 전체를 검색하지 않는다. 작업 디렉터리에서 찾지 못하면 사용자에게 경로를 묻고, 그래도 없으면 `/careerloop:launch`를 안내한다.

@@ -1,28 +1,6 @@
 ---
 name: cover-letter
-description: >
-  CoverLetterBrief와 writer가 작성하는 최종 문장을 통해, 솔직하고 구체적이며 사용자의 문체에 맞춘 맞춤형
-  자기소개서를 작성합니다. 아티팩트 인벤토리에 저장합니다. 이력서 맞춤화 이후 또는 요청 시 실행됩니다.
-  /careerloop:cover-letter로도 호출할 수 있습니다. 다음과 같은 요청에 사용합니다: "write a cover letter",
-  "cover letter for", "draft a cover letter", "I need a cover letter", "자기소개서 써줘", "이 공고에 맞는 자기소개서 작성해줘".
-  (Produces a targeted cover letter via a CoverLetterBrief and writer
-  final prose—honest, specific, voice-matched. Saves to the artifact inventory.
-  Fires after tailoring or on request. Also /careerloop:cover-letter.)
-triggers:
-  - "write a cover letter"
-  - "cover letter for"
-  - "draft a cover letter"
-  - "generate a cover letter"
-  - "I need a cover letter"
-  - "/cover-letter"
-  - "cover letter for this role"
-  - "cover letter for this job"
-  - "자기소개서 써줘"
-  - "자기소개서 작성"
-  - "자기소개서 초안 만들어줘"
-  - "이 직무 자기소개서"
-  - "이 공고용 자기소개서가 필요해요"
-  - "커버레터 써줘"
+description: "CoverLetterBrief와 writer가 작성하는 최종 문장을 통해, 솔직하고 구체적이며 사용자의 문체에 맞춘 맞춤형 자기소개서를 작성합니다. 아티팩트 인벤토리에 저장합니다. 이력서 맞춤화 이후 또는 요청 시 실행됩니다. /careerloop:cover-letter로도 호출할 수 있습니다. 다음과 같은 요청에 사용합니다: \"write a cover letter\", \"cover letter for\", \"draft a cover letter\", \"I need a cover letter\", \"자기소개서 써줘\", \"이 공고에 맞는 자기소개서 작성해줘\". (Produces a targeted cover letter via a CoverLetterBrief and writer final prose—honest, specific, voice-matched. Saves to the artifact inventory. Fires after tailoring or on request. Also /careerloop:cover-letter.)"
 ---
 
 > **구직 폴더(`{user_dir}`) 확인:** 먼저 현재 작업 디렉터리에서 `CareerLoop/` 폴더(또는 한 단계 위·아래)를 찾아 그 폴더가 들어 있는 디렉터리를 `{user_dir}`로 쓴다. 홈 디렉터리 전체를 검색하지 않는다. 작업 디렉터리에서 찾지 못하면 사용자에게 경로를 묻고, 그래도 없으면 `/careerloop:launch`를 안내한다.

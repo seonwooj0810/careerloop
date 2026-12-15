@@ -1,33 +1,6 @@
 ---
 name: report
-description: >
-  네 가지 애널리스트 작업(결과 패턴 분석, 전이 가능한 강점, AI 대체 가능성 평가, 시장 벤치마크)을 모두 실행하고,
-  통합 인사이트 보고서를 제공한 뒤 브라우저에서 파이프라인 상태 페이지를 엽니다. 사용자의 구직 건강도, 커리어 자산,
-  미래 포지셔닝, 그리고 업계 기준 대비 지표를 한눈에 보여주는 통합 뷰입니다. analyst 에이전트와 pipeline-status
-  스킬을 호출합니다. 다음과 같은 요청에 사용합니다: "run the analyst", "analyst report", "full analyst report",
-  "full career analysis", "show me the full report", "분석 리포트 보여줘", "전체 커리어 분석 돌려줘".
-  (Runs all four analyst operations — outcome pattern analysis, transferable
-  strengths, AI displacement assessment, and market benchmark — and delivers
-  a unified insight report followed by the pipeline status page opened in
-  the browser. The integrated view of the user's search health, career
-  capital, future positioning, and how their metrics compare to industry
-  norms. Invokes the analyst agent and pipeline-status skill.)
-triggers:
-  - "run the analyst"
-  - "analyst report"
-  - "full analyst report"
-  - "run full analysis"
-  - "give me an analyst report"
-  - "run all three analyses"
-  - "full career analysis"
-  - "show me the full report"
-  - "분석가 보고서"
-  - "전체 분석 보고서"
-  - "전체 분석 실행해줘"
-  - "분석가 보고서 만들어줘"
-  - "세 가지 분석 모두 돌려줘"
-  - "전체 커리어 분석"
-  - "전체 보고서 보여줘"
+description: "네 가지 애널리스트 작업(결과 패턴 분석, 전이 가능한 강점, AI 대체 가능성 평가, 시장 벤치마크)을 모두 실행하고, 통합 인사이트 보고서를 제공한 뒤 브라우저에서 파이프라인 상태 페이지를 엽니다. 사용자의 구직 건강도, 커리어 자산, 미래 포지셔닝, 그리고 업계 기준 대비 지표를 한눈에 보여주는 통합 뷰입니다. analyst 에이전트와 pipeline-status 스킬을 호출합니다. 다음과 같은 요청에 사용합니다: \"run the analyst\", \"analyst report\", \"full analyst report\", \"full career analysis\", \"show me the full report\", \"분석 리포트 보여줘\", \"전체 커리어 분석 돌려줘\". (Runs all four analyst operations — outcome pattern analysis, transferable strengths, AI displacement assessment, and market benchmark — and delivers a unified insight report followed by the pipeline status page opened in the browser. The integrated view of the user's search health, career capital, future positioning, and how their metrics compare to industry norms. Invokes the analyst agent and pipeline-status skill.)"
 ---
 
 > **구직 폴더(`{user_dir}`) 확인:** 먼저 현재 작업 디렉터리에서 `CareerLoop/` 폴더(또는 한 단계 위·아래)를 찾아 그 폴더가 들어 있는 디렉터리를 `{user_dir}`로 쓴다. 홈 디렉터리 전체를 검색하지 않는다. 작업 디렉터리에서 찾지 못하면 사용자에게 경로를 묻고, 그래도 없으면 `/careerloop:launch`를 안내한다.

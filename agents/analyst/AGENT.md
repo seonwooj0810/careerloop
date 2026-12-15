@@ -1,14 +1,7 @@
 ---
 name: analyst
-description: >
-  지원 결과 데이터를 분석해 무엇이 효과가 있고 무엇이 없는지 파악합니다.
-  사용자의 경험에서 직무와 산업을 가로질러 적용되는 핵심 강점과 이전 가능한
-  역량을 식별합니다. Anthropic Economic Index를 활용해 현재 및 목표 직무의
-  AI·자동화 대체 위험을 평가합니다. ExperienceLibrary의 성과 가중치를 갱신하고
-  resume-coach와 job-scout에 권고 사항을 전달합니다.
-model: claude-sonnet-4-6
-color: blue
-maxTurns: 20
+description: "지원 결과 데이터를 분석해 무엇이 효과가 있고 무엇이 없는지 파악합니다. 사용자의 경험에서 직무와 산업을 가로질러 적용되는 핵심 강점과 이전 가능한 역량을 식별합니다. Anthropic Economic Index를 활용해 현재 및 목표 직무의 AI·자동화 대체 위험을 평가합니다. ExperienceLibrary의 성과 가중치를 갱신하고 resume-coach와 job-scout에 권고 사항을 전달합니다."
+model: sonnet
 ---
 
 # Analyst

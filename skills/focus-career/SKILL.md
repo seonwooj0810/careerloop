@@ -1,27 +1,11 @@
 ---
 name: focus-career
 description: "사용자가 세션을 시작하거나 Cowork에서 설정한 주기로 이 스킬을 실행할 때, 중요하고 시간에 민감한 알림만 보여줍니다. 일상적인 요약은 daily-schedule의 몫입니다. Surfaces only critical, time-sensitive notifications when the user begins a session or runs this skill on a cadence they configured in Cowork. Routine summaries belong in daily-schedule."
-triggers:
-  - "careerloop critical alerts"
-  - "any urgent job search deadlines"
-  - "critical application alerts"
-  - "session start job search"
-  - "focus career"
-  - "/careerloop:focus-career"
-  - "/focus-career"
-  - "start a new session with careerloop"
-  - "커리어 긴급 알림"
-  - "급한 구직 마감 있어"
-  - "중요 지원 알림"
-  - "세션 시작 구직 점검"
-  - "커리어 포커스"
 ---
 
 사용자가 CareerLoop로 새 Cowork 세션을 열 때, **또는** Cowork **`/schedule`**로 이 스킬을 예약해 둔 경우(선택 사항 — 더 촘촘한 선제적 긴급 점검용)에 실행합니다.
 
-**호스트 연동(선택):** 기본으로 등록된 훅은 없습니다. 사용자가 `SessionStart` 훅에서 `scripts/load-context.sh`를 실행하도록 등록하면 `hooks/context/session-start.md`가 주입되어 세션 시작 시 이 워크플로가 명시적으로 요청됩니다. 사용자가 해당 훅 없이 이 스킬을 수동으로 호출하면 아래 단계를 동일하게 따릅니다.
-
-**수동 폴백:** `SessionStart` 훅이 안정적으로 자동 실행되지 않는 환경에서는 작업/세션 시작 시 `/careerloop:focus-career`를 실행합니다.
+**수동 실행:** 작업/세션 시작 시 `/careerloop:focus-career`를 실행합니다.
 
 이 스킬은 `daily-schedule`의 **긴급 전용** 짝입니다. 일일 다이제스트를 대체하지 **않습니다.**
 

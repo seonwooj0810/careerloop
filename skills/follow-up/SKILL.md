@@ -1,35 +1,6 @@
 ---
 name: follow-up
-description: >
-  회사별 응답 기간(response window) 데이터를 활용해 모든 진행 중인 지원 건의 후속 조치 우선순위를 도출합니다.
-  각 지원 건을 기간 내(within window), 임박(approaching), 초과(overdue), 심각(critical)으로 분류하고,
-  아직 기록되지 않은 회사의 응답 기간 데이터를 조사해 저장합니다.
-  FollowUpBrief 항목을 만들고 writer를 호출해 바로 보낼 수 있는 메시지를 작성합니다.
-  커넥터가 있고 사용자가 승인하면 이메일/캘린더 데이터로 브리프를 보강합니다.
-  (Surfaces follow-up priorities across all active applications using company-specific
-  response window data. Trigger examples: "follow up on my applications",
-  "what needs a follow-up", "am I being ghosted", "any overdue applications".)
-triggers:
-  - "follow up on my applications"
-  - "what needs a follow-up"
-  - "should I follow up"
-  - "what should I follow up on"
-  - "follow-up queue"
-  - "any follow-ups due"
-  - "check my follow-ups"
-  - "should I follow up on"
-  - "how long has it been since I applied"
-  - "am I being ghosted"
-  - "any overdue applications"
-  - "what's taking so long"
-  - "지원 후속 조치"
-  - "후속 조치가 필요한 게 뭐야"
-  - "후속 연락 해야 할까"
-  - "후속 조치 대기열"
-  - "기한 지난 지원 있어"
-  - "지원한 지 얼마나 됐지"
-  - "무응답인가"
-  - "왜 이렇게 오래 걸려"
+description: "회사별 응답 기간(response window) 데이터를 활용해 모든 진행 중인 지원 건의 후속 조치 우선순위를 도출합니다. 각 지원 건을 기간 내(within window), 임박(approaching), 초과(overdue), 심각(critical)으로 분류하고, 아직 기록되지 않은 회사의 응답 기간 데이터를 조사해 저장합니다. FollowUpBrief 항목을 만들고 writer를 호출해 바로 보낼 수 있는 메시지를 작성합니다. 커넥터가 있고 사용자가 승인하면 이메일/캘린더 데이터로 브리프를 보강합니다. (Surfaces follow-up priorities across all active applications using company-specific response window data. Trigger examples: \"follow up on my applications\", \"what needs a follow-up\", \"am I being ghosted\", \"any overdue applications\".)"
 ---
 
 > **구직 폴더(`{user_dir}`) 확인:** 먼저 현재 작업 디렉터리에서 `CareerLoop/` 폴더(또는 한 단계 위·아래)를 찾아 그 폴더가 들어 있는 디렉터리를 `{user_dir}`로 쓴다. 홈 디렉터리 전체를 검색하지 않는다. 작업 디렉터리에서 찾지 못하면 사용자에게 경로를 묻고, 그래도 없으면 `/careerloop:launch`를 안내한다.
@@ -170,7 +141,7 @@ triggers:
 
 ### 7. 후속 조치 리포트 출력
 
-순서: critical → 오퍼 마감일 → 감사 메시지 due/overdue → overdue → approaching → within window.
+순서: critical → 오퍼 마감일 → 감사 메시지 due/overdue → overdue → approaching → within window 순으로 정렬합니다.
 
 ```
 **후속 조치 대기열** — {today's date}

@@ -1,20 +1,6 @@
 ---
 name: network-map
-description: "사용자에서 목표 고용주까지 이어지는 그럴듯한 경로와 공백(브리지, 가설, 드림 잡 레버리지 지점)을 매핑합니다. 서술형 텍스트와 향후 시각화 레이어용 network_map_v1 JSON을 출력합니다. networking-strategist를 호출합니다. Maps plausible paths and gaps from the user to target employers—bridges, hypotheses, and dream-job leverage points. Outputs prose plus network_map_v1 JSON for a future visualization layer. Invokes networking-strategist. 트리거 예시(Trigger phrases): \"network map\", \"map my network\", \"who can introduce me\", \"dream job connections\", \"path to company\", \"introduction strategy\", \"네트워크 맵\", \"내 인맥 지도\", \"누가 소개해 줄 수 있을까\", \"드림 잡 인맥\", \"회사까지의 경로\", \"소개 전략\"."
-triggers:
-  - "network map"
-  - "map my network"
-  - "who can introduce me"
-  - "dream job connections"
-  - "path to company"
-  - "introduction strategy"
-  - "/careerloop:network-map"
-  - "네트워크 지도"
-  - "내 네트워크 지도 그려줘"
-  - "누가 소개해 줄 수 있어"
-  - "드림 잡 연결고리"
-  - "이 회사로 가는 경로"
-  - "소개 전략"
+description: "사용자에서 목표 고용주까지 이어지는 그럴듯한 경로와 공백(브리지, 가설, 드림 잡 레버리지 지점)을 매핑합니다. 서술형 텍스트와 향후 시각화 레이어용 network_map_v1 JSON을 출력합니다. networking-strategist를 호출합니다. Maps plausible paths and gaps from the user to target employers—bridges, hypotheses, and dream-job leverage points. Outputs prose plus network_map_v1 JSON for a future visualization layer. Invokes networking-strategist. 트리거 예시(Trigger phrases): \\\"network map\\\", \\\"map my network\\\", \\\"who can introduce me\\\", \\\"dream job connections\\\", \\\"path to company\\\", \\\"introduction strategy\\\", \\\"네트워크 맵\\\", \\\"내 인맥 지도\\\", \\\"누가 소개해 줄 수 있을까\\\", \\\"드림 잡 인맥\\\", \\\"회사까지의 경로\\\", \\\"소개 전략\\\"."
 ---
 
 > **구직 폴더(`{user_dir}`) 확인:** 먼저 현재 작업 디렉터리에서 `CareerLoop/` 폴더(또는 한 단계 위·아래)를 찾아 그 폴더가 들어 있는 디렉터리를 `{user_dir}`로 쓴다. 홈 디렉터리 전체를 검색하지 않는다. 작업 디렉터리에서 찾지 못하면 사용자에게 경로를 묻고, 그래도 없으면 `/careerloop:launch`를 안내한다.

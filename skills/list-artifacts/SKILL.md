@@ -1,32 +1,6 @@
 ---
 name: list-artifacts
-description: >
-  아티팩트 인벤토리에 있는 모든 생성 아티팩트를 메타데이터와 함께 나열합니다. 유형,
-  생성일, 목표 직무와 회사, 가능한 경우 ATS 점수, 알려진 경우 연결된 지원 결과를 보여 줍니다.
-  사용자가 생성한 문서나 아티팩트 이력을 보여 달라고 할 때 실행됩니다.
-  /careerloop:list-artifacts로도 호출할 수 있습니다.
-  (Lists all generated artifacts in the artifact inventory with metadata: type,
-  date created, target role and company, ATS score if available, and linked
-  application outcome if known. Fires when the user asks to see their generated
-  documents or artifact history. Also invocable via /careerloop:list-artifacts.)
-triggers:
-  - "list my artifacts"
-  - "show my artifacts"
-  - "what have I generated"
-  - "what resumes have I created"
-  - "show my resumes"
-  - "list my cover letters"
-  - "what documents have I made"
-  - "show my generated documents"
-  - "what's in my artifact inventory"
-  - "what have I created"
-  - "/list-artifacts"
-  - "내 아티팩트 목록"
-  - "아티팩트 보여줘"
-  - "내가 뭘 만들었지"
-  - "내가 만든 이력서 보여줘"
-  - "내 자기소개서 목록"
-  - "생성한 문서 보여줘"
+description: "아티팩트 인벤토리에 있는 모든 생성 아티팩트를 메타데이터와 함께 나열합니다. 유형, 생성일, 목표 직무와 회사, 가능한 경우 ATS 점수, 알려진 경우 연결된 지원 결과를 보여 줍니다. 사용자가 생성한 문서나 아티팩트 이력을 보여 달라고 할 때 실행됩니다. /careerloop:list-artifacts로도 호출할 수 있습니다. (Lists all generated artifacts in the artifact inventory with metadata: type, date created, target role and company, ATS score if available, and linked application outcome if known. Fires when the user asks to see their generated documents or artifact history. Also invocable via /careerloop:list-artifacts.)"
 ---
 
 > **구직 폴더(`{user_dir}`) 확인:** 먼저 현재 작업 디렉터리에서 `CareerLoop/` 폴더(또는 한 단계 위·아래)를 찾아 그 폴더가 들어 있는 디렉터리를 `{user_dir}`로 쓴다. 홈 디렉터리 전체를 검색하지 않는다. 작업 디렉터리에서 찾지 못하면 사용자에게 경로를 묻고, 그래도 없으면 `/careerloop:launch`를 안내한다.

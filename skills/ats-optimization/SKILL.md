@@ -1,26 +1,6 @@
 ---
 name: ats-optimization
-description: >
-  명시적으로 요청할 때만 실행된다(스스로 작동하지 않는다). resume-coach로
-  ATS 점검을 수행하고, 원문과 구체적인 수정안을 함께 보여주는 인라인 수정
-  제안을 우선순위 목록으로 돌려준다. 요청 시 공식 점수 카드를 만드는
-  resume-score와는 구별된다. 이 스킬은 수정을 제안하고 적용한다.
-triggers:
-  - "check this for ATS"
-  - "optimize this resume"
-  - "fix ATS issues"
-  - "clean up my resume"
-  - "improve my resume"
-  - "make this ATS-friendly"
-  - "ATS check"
-  - "check for ATS problems"
-  - "what ATS issues does this have"
-  - "ATS 점검"
-  - "ATS 최적화"
-  - "이력서 ATS 확인해줘"
-  - "ATS 문제 고쳐줘"
-  - "이력서 다듬어줘"
-  - "이력서 개선해줘"
+description: "명시적으로 요청할 때만 실행된다(스스로 작동하지 않는다). resume-coach로 ATS 점검을 수행하고, 원문과 구체적인 수정안을 함께 보여주는 인라인 수정 제안을 우선순위 목록으로 돌려준다. 요청 시 공식 점수 카드를 만드는 resume-score와는 구별된다. 이 스킬은 수정을 제안하고 적용한다."
 ---
 
 > **구직 폴더(`{user_dir}`) 확인:** 먼저 현재 작업 디렉터리에서 `CareerLoop/` 폴더(또는 한 단계 위·아래)를 찾아 그 폴더가 들어 있는 디렉터리를 `{user_dir}`로 쓴다. 홈 디렉터리 전체를 검색하지 않는다. 작업 디렉터리에서 찾지 못하면 사용자에게 경로를 묻고, 그래도 없으면 `/careerloop:launch`를 안내한다.

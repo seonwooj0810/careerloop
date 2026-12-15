@@ -1,28 +1,6 @@
 ---
 name: training-roi
-description: >
-  자격증, 학위, 부트캠프, 독학 전반에 걸쳐 비용-효과-시간 ROI 분석으로 학습 투자를
-  추천합니다. honest-advisor 에이전트를 training-roi 모드로 호출합니다.
-  (Recommends learning investments using a cost-benefit-time ROI analysis across
-  certifications, degrees, bootcamps, and self-study. Invokes the
-  honest-advisor agent in training-roi mode.)
-triggers:
-  - "training roi"
-  - "learning roi"
-  - "what should i learn next"
-  - "is a bootcamp worth it"
-  - "is a certification worth it"
-  - "should i get a degree"
-  - "upskilling plan"
-  - "best training path for my target role"
-  - "교육 ROI"
-  - "학습 ROI"
-  - "다음에 뭘 배워야 할까"
-  - "부트캠프 가치 있어"
-  - "자격증 딸 가치 있어"
-  - "학위를 따야 할까"
-  - "역량 개발 계획"
-  - "내 목표 직무에 맞는 교육 경로"
+description: "자격증, 학위, 부트캠프, 독학 전반에 걸쳐 비용-효과-시간 ROI 분석으로 학습 투자를 추천합니다. honest-advisor 에이전트를 training-roi 모드로 호출합니다. (Recommends learning investments using a cost-benefit-time ROI analysis across certifications, degrees, bootcamps, and self-study. Invokes the honest-advisor agent in training-roi mode.)"
 ---
 
 > **구직 폴더(`{user_dir}`) 확인:** 먼저 현재 작업 디렉터리에서 `CareerLoop/` 폴더(또는 한 단계 위·아래)를 찾아 그 폴더가 들어 있는 디렉터리를 `{user_dir}`로 쓴다. 홈 디렉터리 전체를 검색하지 않는다. 작업 디렉터리에서 찾지 못하면 사용자에게 경로를 묻고, 그래도 없으면 `/careerloop:launch`를 안내한다.

@@ -1,29 +1,6 @@
 ---
 name: pattern-analysis
-description: >
-  지원 결과 데이터를 분석해 무엇이 효과가 있고 무엇이 없는지 찾아냅니다.
-  트래커 이력과 아티팩트 성과를 교차 분석해 ExperienceLibrary 가중치를 갱신하고
-  search_performance 신호를 도출합니다. analyst 에이전트를 호출합니다.
-  (Analyzes application outcome data to find what's working and what isn't.
-  Cross-references tracker history with artifact performance to update ExperienceLibrary
-  weights and surface search_performance signals. Invokes the analyst agent.)
-triggers:
-  - "analyze my search"
-  - "what's working in my search"
-  - "analyze my applications"
-  - "what patterns do you see"
-  - "update my weights"
-  - "how is my search going"
-  - "what's converting"
-  - "where am I getting stuck"
-  - "내 구직 활동 분석해줘"
-  - "내 구직에서 통하는 게 뭐야"
-  - "지원 패턴 분석해줘"
-  - "어떤 패턴이 보여"
-  - "가중치 업데이트해줘"
-  - "구직 어떻게 되고 있어"
-  - "뭐가 전환되고 있어"
-  - "어디서 막히고 있어"
+description: "지원 결과 데이터를 분석해 무엇이 효과가 있고 무엇이 없는지 찾아냅니다. 트래커 이력과 아티팩트 성과를 교차 분석해 ExperienceLibrary 가중치를 갱신하고 search_performance 신호를 도출합니다. analyst 에이전트를 호출합니다. (Analyzes application outcome data to find what's working and what isn't. Cross-references tracker history with artifact performance to update ExperienceLibrary weights and surface search_performance signals. Invokes the analyst agent.)"
 ---
 
 > **구직 폴더(`{user_dir}`) 확인:** 먼저 현재 작업 디렉터리에서 `CareerLoop/` 폴더(또는 한 단계 위·아래)를 찾아 그 폴더가 들어 있는 디렉터리를 `{user_dir}`로 쓴다. 홈 디렉터리 전체를 검색하지 않는다. 작업 디렉터리에서 찾지 못하면 사용자에게 경로를 묻고, 그래도 없으면 `/careerloop:launch`를 안내한다.

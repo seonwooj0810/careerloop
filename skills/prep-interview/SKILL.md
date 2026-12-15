@@ -1,34 +1,6 @@
 ---
 name: prep-interview
-description: >
-  특정 지원 건 또는 직무에 대한 전체 면접 준비: 회사 및 뉴스 맥락, 단계별 질문(recruiter, hiring manager, technical, panel, executive, final), StoryCorpus에서 가져온 스토리 근거(ExperienceLibrary 폴백 포함). 텍스트 전용이며, 사용자가 타이핑 대신 음성으로 말하면 호스트 STT 전사본 붙여넣기를 받습니다. 브리프를 CareerLoop/interview-prep/ 아래에 저장하고 tracker.json에 [prep] 노트를 기록합니다. /careerloop:prep-interview로도 호출할 수 있습니다.
-  Full interview preparation for a specific application or role: company and
-  news context, stage-specific questions (recruiter, hiring manager, technical,
-  panel, executive, final), and story evidence retrieved from StoryCorpus
-  (with ExperienceLibrary fallback). Text-only; accepts a pasted host-STT
-  transcript if the user dictates instead of typing.
-  Saves a brief under CareerLoop/interview-prep/ and logs a [prep] note in
-  tracker.json. Also invocable via /careerloop:prep-interview.
-triggers:
-  - "/prep-interview"
-  - "/careerloop:prep-interview"
-  - "prep me for my interview"
-  - "prep for my interview"
-  - "interview prep for"
-  - "prepare for my interview"
-  - "recruiter call tomorrow"
-  - "recruiter screen with"
-  - "phone screen with"
-  - "hiring manager interview"
-  - "HM interview"
-  - "mock prep for"
-  - "면접 준비시켜줘"
-  - "면접 준비"
-  - "내일 면접 준비해줘"
-  - "리크루터 통화 내일이야"
-  - "리크루터 스크리닝 준비"
-  - "전화 면접 준비"
-  - "채용 담당자 면접 준비"
+description: "특정 지원 건 또는 직무에 대한 전체 면접 준비: 회사 및 뉴스 맥락, 단계별 질문(recruiter, hiring manager, technical, panel, executive, final), StoryCorpus에서 가져온 스토리 근거(ExperienceLibrary 폴백 포함). 텍스트 전용이며, 사용자가 타이핑 대신 음성으로 말하면 호스트 STT 전사본 붙여넣기를 받습니다. 브리프를 CareerLoop/interview-prep/ 아래에 저장하고 tracker.json에 [prep] 노트를 기록합니다. /careerloop:prep-interview로도 호출할 수 있습니다. Full interview preparation for a specific application or role: company and news context, stage-specific questions (recruiter, hiring manager, technical, panel, executive, final), and story evidence retrieved from StoryCorpus (with ExperienceLibrary fallback). Text-only; accepts a pasted host-STT transcript if the user dictates instead of typing. Saves a brief under CareerLoop/interview-prep/ and logs a [prep] note in tracker.json. Also invocable via /careerloop:prep-interview."
 ---
 
 > **구직 폴더(`{user_dir}`) 확인:** 먼저 현재 작업 디렉터리에서 `CareerLoop/` 폴더(또는 한 단계 위·아래)를 찾아 그 폴더가 들어 있는 디렉터리를 `{user_dir}`로 쓴다. 홈 디렉터리 전체를 검색하지 않는다. 작업 디렉터리에서 찾지 못하면 사용자에게 경로를 묻고, 그래도 없으면 `/careerloop:launch`를 안내한다.

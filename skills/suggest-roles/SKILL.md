@@ -1,24 +1,6 @@
 ---
 name: suggest-roles
-description: >
-  전이 가능한 강점과 시장 상황을 바탕으로 눈에 띄지 않는 직무 기회를 제안합니다.
-  honest-advisor와 market-researcher를 호출한 뒤, job-scout 스코어링 개선에 쓸
-  결과 중심의 직무 신호를 기록합니다.
-  (Suggests non-obvious role opportunities based on transferable strengths and
-  market conditions. Invokes honest-advisor and market-researcher, then writes
-  outcome-driven role signals for job-scout scoring improvements.)
-triggers:
-  - "suggest roles"
-  - "what roles should i target"
-  - "non-obvious roles for me"
-  - "what else could i apply to"
-  - "role pivot suggestions"
-  - "/careerloop:suggest-roles"
-  - "직무 추천"
-  - "어떤 직무를 목표로 해야 할까"
-  - "의외의 직무 추천해줘"
-  - "또 어디에 지원할 수 있을까"
-  - "직무 전환 제안"
+description: "전이 가능한 강점과 시장 상황을 바탕으로 눈에 띄지 않는 직무 기회를 제안합니다. honest-advisor와 market-researcher를 호출한 뒤, job-scout 스코어링 개선에 쓸 결과 중심의 직무 신호를 기록합니다. (Suggests non-obvious role opportunities based on transferable strengths and market conditions. Invokes honest-advisor and market-researcher, then writes outcome-driven role signals for job-scout scoring improvements.)"
 ---
 
 > **구직 폴더(`{user_dir}`) 확인:** 먼저 현재 작업 디렉터리에서 `CareerLoop/` 폴더(또는 한 단계 위·아래)를 찾아 그 폴더가 들어 있는 디렉터리를 `{user_dir}`로 쓴다. 홈 디렉터리 전체를 검색하지 않는다. 작업 디렉터리에서 찾지 못하면 사용자에게 경로를 묻고, 그래도 없으면 `/careerloop:launch`를 안내한다.

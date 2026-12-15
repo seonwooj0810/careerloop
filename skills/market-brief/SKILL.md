@@ -1,26 +1,6 @@
 ---
 name: market-brief
-description: >
-  사용자의 목표 직무에 대한 시장 인텔리전스 브리프를 생성합니다. 직무 수요 동향, AI/자동화 대체 신호, 지역별 경쟁 상황 맥락을 포함하며 market-researcher 에이전트를 호출합니다.
-  Generates a market intelligence brief for the user's target roles, including
-  role demand trends, AI/automation displacement signals, and geographic
-  competitiveness context. Invokes the market-researcher agent.
-triggers:
-  - "market brief"
-  - "job market trends"
-  - "what does the market look like"
-  - "market demand for my role"
-  - "is this role in demand"
-  - "ai displacement outlook"
-  - "how competitive is my market right now"
-  - "/careerloop:market-brief"
-  - "시장 브리프"
-  - "채용 시장 동향"
-  - "시장이 어때 보여"
-  - "내 직무 시장 수요"
-  - "이 직무 수요 있어"
-  - "AI 대체 전망"
-  - "지금 내 시장 경쟁이 치열해"
+description: "사용자의 목표 직무에 대한 시장 인텔리전스 브리프를 생성합니다. 직무 수요 동향, AI/자동화 대체 신호, 지역별 경쟁 상황 맥락을 포함하며 market-researcher 에이전트를 호출합니다. Generates a market intelligence brief for the user's target roles, including role demand trends, AI/automation displacement signals, and geographic competitiveness context. Invokes the market-researcher agent."
 ---
 
 > **구직 폴더(`{user_dir}`) 확인:** 먼저 현재 작업 디렉터리에서 `CareerLoop/` 폴더(또는 한 단계 위·아래)를 찾아 그 폴더가 들어 있는 디렉터리를 `{user_dir}`로 쓴다. 홈 디렉터리 전체를 검색하지 않는다. 작업 디렉터리에서 찾지 못하면 사용자에게 경로를 묻고, 그래도 없으면 `/careerloop:launch`를 안내한다.

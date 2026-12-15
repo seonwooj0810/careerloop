@@ -1,32 +1,6 @@
 ---
 name: search-jobs
-description: >
-  커넥터 우선 방식으로 관련 채용 공고를 검색하고 순위를 매깁니다.
-  Indeed MCP를 사용할 수 있으면 우선 사용하고, 그렇지 않으면 주/연방 채용 게시판,
-  전문 채용 게시판, 회사/ATS 채용 페이지에 대해 브라우저/수동 방식으로 대체합니다.
-  (Search and rank relevant job listings using connector-first discovery.
-  Trigger examples: "search for jobs", "find jobs", "search indeed", "find me jobs".)
-triggers:
-  - "/search-jobs"
-  - "search for jobs"
-  - "find jobs"
-  - "search jobs"
-  - "look for job listings"
-  - "find me jobs"
-  - "search indeed"
-  - "search wellfound"
-  - "search state jobs"
-  - "search company careers"
-  - "what jobs are out there"
-  - "show me job listings"
-  - "일자리 검색"
-  - "채용 공고 찾아줘"
-  - "일자리 찾아줘"
-  - "구인 공고 검색해줘"
-  - "Indeed 검색해줘"
-  - "회사 채용 페이지 검색해줘"
-  - "어떤 일자리가 있어"
-  - "채용 공고 보여줘"
+description: "커넥터 우선 방식으로 관련 채용 공고를 검색하고 순위를 매깁니다. Indeed MCP를 사용할 수 있으면 우선 사용하고, 그렇지 않으면 주/연방 채용 게시판, 전문 채용 게시판, 회사/ATS 채용 페이지에 대해 브라우저/수동 방식으로 대체합니다. (Search and rank relevant job listings using connector-first discovery. Trigger examples: \"search for jobs\", \"find jobs\", \"search indeed\", \"find me jobs\".)"
 ---
 
 > **구직 폴더(`{user_dir}`) 확인:** 먼저 현재 작업 디렉터리에서 `CareerLoop/` 폴더(또는 한 단계 위·아래)를 찾아 그 폴더가 들어 있는 디렉터리를 `{user_dir}`로 쓴다. 홈 디렉터리 전체를 검색하지 않는다. 작업 디렉터리에서 찾지 못하면 사용자에게 경로를 묻고, 그래도 없으면 `/careerloop:launch`를 안내한다.

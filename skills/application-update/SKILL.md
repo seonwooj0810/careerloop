@@ -1,16 +1,6 @@
 ---
 name: application-update
 description: "트래커 기록이 변경될 때마다 실행됩니다. 결과(outcome)의 최신성을 재점검하고, job-scout 신호를 갱신해야 하는지 표시하며, 확정된 결과가 주요 마일스톤에 도달하면 pattern-analysis 실행을 권유합니다. Runs whenever tracker records change. Re-checks outcome freshness, flags when job-scout signals should be refreshed, and triggers pattern-analysis nudges at key resolved-outcome milestones."
-triggers:
-  - "application update"
-  - "after I logged an application"
-  - "tracker updated"
-  - "just updated my application tracker"
-  - "after track application"
-  - "지원 업데이트"
-  - "지원 기록 후 갱신"
-  - "트래커 업데이트했어요"
-  - "방금 지원 트래커를 갱신했어요"
 ---
 
 > **구직 폴더(`{user_dir}`) 확인:** 먼저 현재 작업 디렉터리에서 `CareerLoop/` 폴더(또는 한 단계 위·아래)를 찾아 그 폴더가 들어 있는 디렉터리를 `{user_dir}`로 쓴다. 홈 디렉터리 전체를 검색하지 않는다. 작업 디렉터리에서 찾지 못하면 사용자에게 경로를 묻고, 그래도 없으면 `/careerloop:launch`를 안내한다.

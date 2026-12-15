@@ -1,27 +1,13 @@
 ---
 name: linkedin-post-analytics
-description: >
-  사용자 본인의 LinkedIn 게시물 분석 데이터를 읽기 전용으로 스냅샷하여 networking.json의 networking 항목에 기록합니다.
-  브라우저 제어(Claude in Chrome MCP 또는 승인된 computer/browser use)가 필요합니다. 스케줄 실행에 적합합니다.
-  Read-only snapshot of the user's own LinkedIn post analytics into networking.json networking entries.
-  Requires browser control (Claude in Chrome MCP or approved computer/browser use). Scheduled-friendly.
-triggers:
-  - "linkedin post analytics"
-  - "linkedin-post-analytics"
-  - "snapshot linkedin analytics"
-  - "append linkedin analytics to tracker"
-  - "/careerloop:linkedin-post-analytics"
-  - "링크드인 게시물 분석"
-  - "링크드인 분석 스냅샷"
-  - "링크드인 분석을 트래커에 추가해줘"
-  - "링크드인 게시물 지표 가져와줘"
+description: "사용자 본인의 LinkedIn 게시물 분석 데이터를 읽기 전용으로 스냅샷하여 networking.json의 networking 항목에 기록합니다. 브라우저 제어(Claude in Chrome MCP 또는 승인된 computer/browser use)가 필요합니다. 스케줄 실행에 적합합니다. Read-only snapshot of the user's own LinkedIn post analytics into networking.json networking entries. Requires browser control (Claude in Chrome MCP or approved computer/browser use). Scheduled-friendly."
 ---
 
 > **구직 폴더(`{user_dir}`) 확인:** 먼저 현재 작업 디렉터리에서 `CareerLoop/` 폴더(또는 한 단계 위·아래)를 찾아 그 폴더가 들어 있는 디렉터리를 `{user_dir}`로 쓴다. 홈 디렉터리 전체를 검색하지 않는다. 작업 디렉터리에서 찾지 못하면 사용자에게 경로를 묻고, 그래도 없으면 `/careerloop:launch`를 안내한다.
 
 ## 게이트 (가장 먼저 실행)
 
-1. **패턴:** 이 연동에는 [CONNECTORS.md](../../CONNECTORS.md)의 **3단계**를 적용합니다. **탐색(Discover)** — 여기에는 표준 LinkedIn MCP가 없습니다. **설정(Configure)** — 사용자가 호스트 브라우저에서 **LinkedIn에 로그인**된 상태여야 합니다(로그인은 **사용자**가 직접 합니다). **브라우저 접근(Browser access)** — **Claude in Chrome** 및/또는 **computer use**를 **묻습니다**(**둘 다 아님** / 하나 / 둘 다). **둘 다 아니거나** 도구가 없으면 **중단**합니다. 선택한 모드에 대한 **읽기 전용** 승인 없이 스크래핑하지 **않습니다.**
+1. **패턴:** 이 연동에는 `/careerloop:launch`의 커넥터 패턴 3단계를 적용합니다. **탐색(Discover)** — 여기에는 표준 LinkedIn MCP가 없습니다. **설정(Configure)** — 사용자가 호스트 브라우저에서 **LinkedIn에 로그인**된 상태여야 합니다(로그인은 **사용자**가 직접 합니다). **브라우저 접근(Browser access)** — **Claude in Chrome** 및/또는 **computer use**를 **묻습니다**(**둘 다 아님** / 하나 / 둘 다). **둘 다 아니거나** 도구가 없으면 **중단**합니다. 선택한 모드에 대한 **읽기 전용** 승인 없이 스크래핑하지 **않습니다.**
 2. **`{user_dir}`:** 구직 폴더를 확인합니다. 네트워킹 데이터는 `{user_dir}/CareerLoop/networking.json`입니다.
 3. **스케줄 무인 실행:** 이번 호출이 `/schedule`에서 왔거나 사용자가 무인 실행을 요청했다면, 브라우저/도구에 대한 대화형 질문을 하지 **않습니다.** `{user_dir}/CareerLoop/profile.md`의 `## LinkedIn` 아래에 이전 동의가 이미 저장되어 있을 때만 계속합니다.
    - `LinkedIn slug: <value>`

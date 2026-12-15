@@ -1,20 +1,6 @@
 ---
 name: event-intelligence
 description: "특정 컨퍼런스·밋업의 네트워킹 ROI, 참석자 적합도, 비용·시간 트레이드오프, 발표·연사 기회를 평가합니다. networking-strategist를 호출합니다. (Evaluates specific conferences and meetups for networking ROI, audience fit, cost-time tradeoffs, and presentation or speaking opportunities. Invokes networking-strategist.)"
-triggers:
-  - "event intelligence"
-  - "should I go to this conference"
-  - "conference ROI"
-  - "speaking opportunity"
-  - "CFP worth submitting"
-  - "which event should I attend"
-  - "/careerloop:event-intelligence"
-  - "이벤트 분석"
-  - "이 컨퍼런스 가야 할까"
-  - "컨퍼런스 ROI"
-  - "발표 기회"
-  - "CFP 낼 만한가"
-  - "어떤 행사에 참석해야 할까"
 ---
 
 > **구직 폴더(`{user_dir}`) 확인:** 먼저 현재 작업 디렉터리에서 `CareerLoop/` 폴더(또는 한 단계 위·아래)를 찾아 그 폴더가 들어 있는 디렉터리를 `{user_dir}`로 쓴다. 홈 디렉터리 전체를 검색하지 않는다. 작업 디렉터리에서 찾지 못하면 사용자에게 경로를 묻고, 그래도 없으면 `/careerloop:launch`를 안내한다.

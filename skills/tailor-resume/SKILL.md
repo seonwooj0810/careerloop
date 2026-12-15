@@ -1,30 +1,6 @@
 ---
 name: tailor-resume
-description: >
-  특정 직무에 맞춰 ExperienceLibrary에서 최적화된 resume를 조립하고, ATS
-  호환성을 점수화한 뒤 아티팩트 인벤토리에 저장한다. 사용자가 job description을
-  공유하거나 붙여넣거나, 특정 직무에 지원하려는 의사를 밝히면 자동으로
-  작동한다. /careerloop:tailor-resume로도 호출할 수 있다.
-triggers:
-  - "tailor my resume"
-  - "tailor resume for"
-  - "customize my resume"
-  - "optimize my resume for"
-  - "/tailor-resume"
-  - "I want to apply to"
-  - "I'm applying to"
-  - "help me apply for"
-  - "write a resume for"
-  - "build a resume for"
-  - "here's the job description"
-  - "here's a JD"
-  - "I found a job posting"
-  - "이력서 맞춤화"
-  - "이력서 맞춰줘"
-  - "이 공고에 맞게 이력서"
-  - "이 직무에 지원하려고"
-  - "채용공고 올려줄게"
-  - "지원용 이력서 만들어줘"
+description: "특정 직무에 맞춰 ExperienceLibrary에서 최적화된 resume를 조립하고, ATS 호환성을 점수화한 뒤 아티팩트 인벤토리에 저장한다. 사용자가 job description을 공유하거나 붙여넣거나, 특정 직무에 지원하려는 의사를 밝히면 자동으로 작동한다. /careerloop:tailor-resume로도 호출할 수 있다."
 ---
 
 > **구직 폴더(`{user_dir}`) 확인:** 먼저 현재 작업 디렉터리에서 `CareerLoop/` 폴더(또는 한 단계 위·아래)를 찾아 그 폴더가 들어 있는 디렉터리를 `{user_dir}`로 쓴다. 홈 디렉터리 전체를 검색하지 않는다. 작업 디렉터리에서 찾지 못하면 사용자에게 경로를 묻고, 그래도 없으면 `/careerloop:launch`를 안내한다.
@@ -107,7 +83,7 @@ JD 모순 (없으면 이 블록은 생략)
 
 공백을 보완한다는 것은 뒷받침되는 근거를 드러내거나 사용자에게 사실을 묻는다는 뜻이다. 키워드를 끼워 넣는다는 뜻이 아니다.
 
-콘텐츠 규칙은 프로젝트 지침(AGENTS.md / CLAUDE.md)이 이 스킬보다 우선한다.
+콘텐츠 규칙은 프로젝트 지침 문서이 이 스킬보다 우선한다.
 
 ### 4. 아티팩트 저장
 

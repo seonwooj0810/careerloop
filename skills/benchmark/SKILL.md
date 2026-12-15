@@ -1,32 +1,6 @@
 ---
 name: benchmark
-description: >
-  사용자의 파이프라인 전환율, 응답 소요 시간, ATS 점수, 보상 포지셔닝을 직무, 레벨, 회사 규모, 지역별로 구분한 업계 기준값과 비교합니다. analyst Operation 4를 호출합니다.
-  Benchmarks the user's pipeline conversion rates, response timelines, ATS
-  scores, and compensation positioning against industry norms segmented by
-  role, level, company size, and geography. Invokes analyst Operation 4.
-triggers:
-  - "how does my search compare"
-  - "benchmark my search"
-  - "benchmark my numbers"
-  - "am I above average"
-  - "am I below average"
-  - "how are my response rates"
-  - "how do my numbers look"
-  - "how does my pipeline compare"
-  - "how am I doing compared to other candidates"
-  - "what's a normal response rate"
-  - "is my conversion rate good"
-  - "how long does it usually take to get an offer"
-  - "how competitive is my market"
-  - "내 구직 활동을 벤치마크해줘"
-  - "내 수치 어떤 편이야"
-  - "평균보다 높아"
-  - "평균보다 낮아"
-  - "내 응답률은 어때"
-  - "내 전환율은 괜찮아"
-  - "오퍼까지 보통 얼마나 걸려"
-  - "다른 지원자들에 비해 어떤가"
+description: "사용자의 파이프라인 전환율, 응답 소요 시간, ATS 점수, 보상 포지셔닝을 직무, 레벨, 회사 규모, 지역별로 구분한 업계 기준값과 비교합니다. analyst Operation 4를 호출합니다. Benchmarks the user's pipeline conversion rates, response timelines, ATS scores, and compensation positioning against industry norms segmented by role, level, company size, and geography. Invokes analyst Operation 4."
 ---
 
 > **구직 폴더(`{user_dir}`) 확인:** 먼저 현재 작업 디렉터리에서 `CareerLoop/` 폴더(또는 한 단계 위·아래)를 찾아 그 폴더가 들어 있는 디렉터리를 `{user_dir}`로 쓴다. 홈 디렉터리 전체를 검색하지 않는다. 작업 디렉터리에서 찾지 못하면 사용자에게 경로를 묻고, 그래도 없으면 `/careerloop:launch`를 안내한다.

@@ -1,16 +1,6 @@
 ---
 name: artifact-saved
 description: "아티팩트 저장 후 실행됩니다. 사용자 구직 폴더의 artifacts-index를 디스크의 실제 파일과 대조·정합화하고, 분석에 쓸 수 있는 아티팩트 이벤트 요약을 준비합니다. (Runs after artifact writes. Reconciles artifacts-index with files on disk in the user job search folder and prepares an analytics-ready artifact event summary.)"
-triggers:
-  - "reconcile artifacts index"
-  - "sync artifacts index with files"
-  - "fix artifacts-index.json"
-  - "refresh artifact inventory from disk"
-  - "/careerloop:artifact-saved"
-  - "아티팩트 색인 맞춰줘"
-  - "아티팩트 색인을 파일과 동기화해줘"
-  - "artifacts-index.json 고쳐줘"
-  - "디스크 기준으로 아티팩트 목록 갱신해줘"
 ---
 
 > **구직 폴더(`{user_dir}`) 확인:** 먼저 현재 작업 디렉터리에서 `CareerLoop/` 폴더(또는 한 단계 위·아래)를 찾아 그 폴더가 들어 있는 디렉터리를 `{user_dir}`로 쓴다. 홈 디렉터리 전체를 검색하지 않는다. 작업 디렉터리에서 찾지 못하면 사용자에게 경로를 묻고, 그래도 없으면 `/careerloop:launch`를 안내한다.

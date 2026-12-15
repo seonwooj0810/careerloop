@@ -1,31 +1,6 @@
 ---
 name: contact-context
-description: >
-  도구가 허용하는 경우 이전 이메일과 Google Calendar / M365 캘린더 컨텍스트를 읽기 전용으로, 사용자 승인을 받아 가져옵니다. 미팅 이력 파악과 웜 네트워킹 식별을 위해 해당 연락처와의 과거 및 예정된 미팅을 포함합니다(예: 예정된 싱크는 웜 관계 신호). 사용자가 메일을 보냈다고 하는데 주소가 잘못된 경우, 사용자를 믿고 더 나은 주소를 찾도록 돕습니다(Gmail MCP는 반송 확인에 신뢰하기 어렵습니다). ContactContextBrief를 draft-outreach와 writer에 전달합니다.
-  Surfaces prior email and Google Calendar / M365 calendar context when tools allow—read-only, user-approved. Includes past and upcoming meetings with a contact for meeting-history awareness and warm-networking identification. Feeds draft-outreach and writer with a ContactContextBrief.
-  트리거 예시(Trigger phrases): "contact context", "prior emails with", "what did I last email", "email history with", "before I reach out", "thread context", "Address not found", "wasn't delivered", "550 Invalid Recipient", "email bounced", "meeting scheduled with", "upcoming call with", "coffee chat with", "연락처 컨텍스트", "이전 이메일 내역", "마지막으로 보낸 메일", "연락하기 전에", "메일이 반송됨", "예정된 미팅", "커피챗".
-triggers:
-  - "contact context"
-  - "prior emails with"
-  - "what did I last email"
-  - "email history with"
-  - "before I reach out"
-  - "thread context"
-  - "Address not found"
-  - "wasn't delivered"
-  - "550 Invalid Recipient"
-  - "email bounced"
-  - "/careerloop:contact-context"
-  - "meeting scheduled with"
-  - "upcoming call with"
-  - "coffee chat with"
-  - "연락처 맥락"
-  - "이 사람과 주고받은 이메일"
-  - "마지막으로 보낸 이메일이 뭐였지"
-  - "연락하기 전에 맥락 확인해줘"
-  - "이 사람과 미팅 잡혀 있어"
-  - "곧 통화 예정이야"
-  - "커피챗 예정이야"
+description: "도구가 허용하는 경우 이전 이메일과 Google Calendar / M365 캘린더 컨텍스트를 읽기 전용으로, 사용자 승인을 받아 가져옵니다. 미팅 이력 파악과 웜 네트워킹 식별을 위해 해당 연락처와의 과거 및 예정된 미팅을 포함합니다(예: 예정된 싱크는 웜 관계 신호). 사용자가 메일을 보냈다고 하는데 주소가 잘못된 경우, 사용자를 믿고 더 나은 주소를 찾도록 돕습니다(Gmail MCP는 반송 확인에 신뢰하기 어렵습니다). ContactContextBrief를 draft-outreach와 writer에 전달합니다. Surfaces prior email and Google Calendar / M365 calendar context when tools allow—read-only, user-approved. Includes past and upcoming meetings with a contact for meeting-history awareness and warm-networking identification. Feeds draft-outreach and writer with a ContactContextBrief. 트리거 예시(Trigger phrases): \"contact context\", \"prior emails with\", \"what did I last email\", \"email history with\", \"before I reach out\", \"thread context\", \"Address not found\", \"wasn't delivered\", \"550 Invalid Recipient\", \"email bounced\", \"meeting scheduled with\", \"upcoming call with\", \"coffee chat with\", \"연락처 컨텍스트\", \"이전 이메일 내역\", \"마지막으로 보낸 메일\", \"연락하기 전에\", \"메일이 반송됨\", \"예정된 미팅\", \"커피챗\"."
 ---
 
 > **구직 폴더(`{user_dir}`) 확인:** 먼저 현재 작업 디렉터리에서 `CareerLoop/` 폴더(또는 한 단계 위·아래)를 찾아 그 폴더가 들어 있는 디렉터리를 `{user_dir}`로 쓴다. 홈 디렉터리 전체를 검색하지 않는다. 작업 디렉터리에서 찾지 못하면 사용자에게 경로를 묻고, 그래도 없으면 `/careerloop:launch`를 안내한다.
@@ -36,7 +11,7 @@ triggers:
 
 ## 게이트 (가장 먼저 실행)
 
-1. **커넥터:** **이 세션**에 Gmail/M365(받은편지함) 도구도 없고 호스트 **캘린더** 도구(예: **Google Calendar**, **Microsoft 365**를 통한 Outlook/Teams 캘린더)도 **없으면** **중단**하고 [CONNECTORS.md](../../CONNECTORS.md)와 **`/careerloop:launch`** 6단계를 안내합니다. 받은편지함이나 캘린더 접근을 지어내지 **않습니다**.
+1. **커넥터:** **이 세션**에 Gmail/M365(받은편지함) 도구도 없고 호스트 **캘린더** 도구(예: **Google Calendar**, **Microsoft 365**를 통한 Outlook/Teams 캘린더)도 **없으면** **중단**하고 **`/careerloop:launch`** 3단계(연동 확인)를 안내합니다. 받은편지함이나 캘린더 접근을 지어내지 **않습니다**.
 2. **명시적 승인:** 도구를 호출하기 전에 **한 번** 묻습니다. 사용 가능한 범위를 포함합니다. 예:  
    > “**{이름 또는 회사}**가 포함된 스레드를 **메일에서 검색**하고 [그분과의 **과거 및 예정된** 미팅을 **캘린더에서 확인**]하겠습니다. **읽기 전용**입니다. 이번 요청에 대해 승인하시겠습니까?”  
    (대괄호 안의 캘린더 문장은 캘린더 도구가 있고 사용자가 미팅 컨텍스트를 원할 때만 포함합니다.)  

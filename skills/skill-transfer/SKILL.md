@@ -1,29 +1,6 @@
 ---
 name: skill-transfer
-description: >
-  사용자의 ExperienceLibrary에서 핵심 이전 가능 역량을 식별하고, 현재 트랙을 넘어서는
-  직무 유형과 산업에 매핑합니다. 뻔하지 않은 진로 방향을 제시하고, 도메인 의존적
-  강점과 이식 가능한 강점을 구분해 표시합니다. analyst 에이전트를 호출합니다.
-  트리거 예: "what are my transferable skills", "where else could I work",
-  "what roles could I transition to", "what industries could I move into",
-  "career pivot analysis" (내 이전 가능 역량은, 다른 어디서 일할 수 있을까, 어떤 직무로 전환할 수 있을까, 커리어 전환 분석).
-triggers:
-  - "what are my transferable skills"
-  - "where else could I work"
-  - "what roles could I transition to"
-  - "what industries could I move into"
-  - "analyze my transferable strengths"
-  - "what are my core strengths"
-  - "where do my skills apply"
-  - "career pivot analysis"
-  - "what could I do besides"
-  - "내가 가진 전이 가능한 역량이 뭐야"
-  - "다른 곳에서 일할 수 있을까"
-  - "어떤 직무로 옮길 수 있어"
-  - "어떤 산업으로 이동할 수 있어"
-  - "내 핵심 강점 분석해줘"
-  - "내 역량이 어디에 쓰일까"
-  - "커리어 전환 분석"
+description: "사용자의 ExperienceLibrary에서 핵심 이전 가능 역량을 식별하고, 현재 트랙을 넘어서는 직무 유형과 산업에 매핑합니다. 뻔하지 않은 진로 방향을 제시하고, 도메인 의존적 강점과 이식 가능한 강점을 구분해 표시합니다. analyst 에이전트를 호출합니다. 트리거 예: \"what are my transferable skills\", \"where else could I work\", \"what roles could I transition to\", \"what industries could I move into\", \"career pivot analysis\" (내 이전 가능 역량은, 다른 어디서 일할 수 있을까, 어떤 직무로 전환할 수 있을까, 커리어 전환 분석)."
 ---
 
 > **구직 폴더(`{user_dir}`) 확인:** 먼저 현재 작업 디렉터리에서 `CareerLoop/` 폴더(또는 한 단계 위·아래)를 찾아 그 폴더가 들어 있는 디렉터리를 `{user_dir}`로 쓴다. 홈 디렉터리 전체를 검색하지 않는다. 작업 디렉터리에서 찾지 못하면 사용자에게 경로를 묻고, 그래도 없으면 `/careerloop:launch`를 안내한다.

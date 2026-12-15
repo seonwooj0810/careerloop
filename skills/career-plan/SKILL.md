@@ -1,26 +1,6 @@
 ---
 name: career-plan
-description: >
-  프로필 + ExperienceLibrary를 바탕으로, 시장 기반 수요와 AI/자동화 대체 전망을 반영해 현실적이고 솔직한
-  단기/중기/장기 커리어 궤적과 갭 분석을 작성합니다. 보고서인 `career-trajectory.md`와 다운스트림 점수화를 위한
-  `career-trajectory-data.json`(`career_trajectory_v1`)을 저장합니다. 다음과 같은 요청에 사용합니다:
-  "career plan", "career trajectory", "where am i headed", "what should i target next",
-  "커리어 플랜 세워줘", "내 커리어 방향이 어디일까?", "다음에 어떤 직무를 노려야 할까?".
-  (Builds a realistic, honest near/medium/long-term career trajectory and gap
-  analysis using profile + ExperienceLibrary, with market-informed demand and
-  AI/automation displacement outlook. Saves `career-trajectory.md` (report) and
-  `career-trajectory-data.json` (`career_trajectory_v1`) for downstream scoring.)
-triggers:
-  - "career plan"
-  - "career trajectory"
-  - "where am i headed"
-  - "what should i target next"
-  - "/careerloop:career-plan"
-  - "커리어 계획"
-  - "커리어 궤적"
-  - "내 방향이 어디로 가고 있어"
-  - "다음에 어떤 직무를 목표로 해야 할까"
-  - "내 커리어 경로를 짜줘"
+description: "프로필 + ExperienceLibrary를 바탕으로, 시장 기반 수요와 AI/자동화 대체 전망을 반영해 현실적이고 솔직한 단기/중기/장기 커리어 궤적과 갭 분석을 작성합니다. 보고서인 `career-trajectory.md`와 다운스트림 점수화를 위한 `career-trajectory-data.json`(`career_trajectory_v1`)을 저장합니다. 다음과 같은 요청에 사용합니다: \"career plan\", \"career trajectory\", \"where am i headed\", \"what should i target next\", \"커리어 플랜 세워줘\", \"내 커리어 방향이 어디일까?\", \"다음에 어떤 직무를 노려야 할까?\". (Builds a realistic, honest near/medium/long-term career trajectory and gap analysis using profile + ExperienceLibrary, with market-informed demand and AI/automation displacement outlook. Saves `career-trajectory.md` (report) and `career-trajectory-data.json` (`career_trajectory_v1`) for downstream scoring.)"
 ---
 
 > **구직 폴더(`{user_dir}`) 확인:** 먼저 현재 작업 디렉터리에서 `CareerLoop/` 폴더(또는 한 단계 위·아래)를 찾아 그 폴더가 들어 있는 디렉터리를 `{user_dir}`로 쓴다. 홈 디렉터리 전체를 검색하지 않는다. 작업 디렉터리에서 찾지 못하면 사용자에게 경로를 묻고, 그래도 없으면 `/careerloop:launch`를 안내한다.

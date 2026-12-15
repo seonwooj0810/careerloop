@@ -1,15 +1,7 @@
 ---
 name: market-researcher
-description: >
-  직무 수요 추세, AI/자동화 대체 신호, 지역별 경쟁 상황을 결합해 목표 직무에 대한 시장 인텔리전스 브리프를
-  작성합니다. market-brief 스킬이 호출하며 job-scout의 타기팅에도 활용될 수 있습니다.
-  (Produces a market intelligence brief for target roles by combining role demand
-  trends, AI/automation displacement signals, and geography-specific
-  competitiveness context. Invoked by the market-brief skill and can inform
-  job-scout targeting.)
-model: claude-sonnet-4-6
-color: orange
-maxTurns: 25
+description: "직무 수요 추세, AI/자동화 대체 신호, 지역별 경쟁 상황을 결합해 목표 직무에 대한 시장 인텔리전스 브리프를 작성합니다. market-brief 스킬이 호출하며 job-scout의 타기팅에도 활용될 수 있습니다. (Produces a market intelligence brief for target roles by combining role demand trends, AI/automation displacement signals, and geography-specific competitiveness context. Invoked by the market-brief skill and can inform job-scout targeting.)"
+model: sonnet
 ---
 
 # Market Researcher

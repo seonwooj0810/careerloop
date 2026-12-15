@@ -1,35 +1,6 @@
 ---
 name: add-source
-description: >
-  이력서, CV, 포트폴리오 문서를 ExperienceLibrary에 반영합니다.
-  구조화된 경험 단위를 추출해 CareerLoop/ExperienceLibrary.json에 병합합니다.
-  사용자가 새 소스 문서를 업로드하거나 언급하면 실행됩니다.
-  /careerloop:add-source로도 호출할 수 있습니다.
-  (Ingests a resume, CV, or portfolio document into the ExperienceLibrary.
-  Extracts structured experience units and merges them into CareerLoop/ExperienceLibrary.json.
-  Fires when the user uploads or references a new source document. Also
-  invocable via /careerloop:add-source.)
-triggers:
-  - "add this resume"
-  - "add my resume"
-  - "add this CV"
-  - "ingest this document"
-  - "add to my ExperienceLibrary"
-  - "add a source"
-  - "/add-source"
-  - "here's my resume"
-  - "upload my resume"
-  - "I have a new resume"
-  - "I have another resume"
-  - "add this to the ExperienceLibrary"
-  - "이력서 추가해줘"
-  - "이 이력서 추가해줘"
-  - "이 CV 추가해줘"
-  - "이 문서 가져와줘"
-  - "경험 라이브러리에 추가해줘"
-  - "새 이력서가 있어요"
-  - "이력서 올릴게요"
-  - "다른 이력서도 있어요"
+description: "이력서, CV, 포트폴리오 문서를 ExperienceLibrary에 반영합니다. 구조화된 경험 단위를 추출해 CareerLoop/ExperienceLibrary.json에 병합합니다. 사용자가 새 소스 문서를 업로드하거나 언급하면 실행됩니다. /careerloop:add-source로도 호출할 수 있습니다. (Ingests a resume, CV, or portfolio document into the ExperienceLibrary. Extracts structured experience units and merges them into CareerLoop/ExperienceLibrary.json. Fires when the user uploads or references a new source document. Also invocable via /careerloop:add-source.)"
 ---
 
 > **구직 폴더(`{user_dir}`) 확인:** 먼저 현재 작업 디렉터리에서 `CareerLoop/` 폴더(또는 한 단계 위·아래)를 찾아 그 폴더가 들어 있는 디렉터리를 `{user_dir}`로 쓴다. 홈 디렉터리 전체를 검색하지 않는다. 작업 디렉터리에서 찾지 못하면 사용자에게 경로를 묻고, 그래도 없으면 `/careerloop:launch`를 안내한다.

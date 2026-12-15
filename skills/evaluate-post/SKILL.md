@@ -1,18 +1,6 @@
 ---
 name: evaluate-post
-description: "전문가 게시글이나 아웃리치 초안을 평가해, 대상 기업 프로필 대비 독자 적합성과 문화적·정치적·평판 리스크를 판단합니다. writer를 호출합니다. 트리거 예: \"evaluate this post\", \"cultural risk\", \"is this safe to post\", \"review my linkedin draft\", \"employer risk\" (이 게시글 평가해줘, 문화적 리스크 확인, 올려도 안전한지 봐줘, 링크드인 초안 검토)."
-triggers:
-  - "evaluate this post"
-  - "cultural risk"
-  - "is this safe to post"
-  - "review my linkedin draft"
-  - "employer risk"
-  - "/careerloop:evaluate-post"
-  - "이 게시물 평가해줘"
-  - "올려도 안전한 글인가"
-  - "내 링크드인 초안 검토해줘"
-  - "고용주 리스크 확인해줘"
-  - "문화적 리스크 확인해줘"
+description: "전문가 게시글이나 아웃리치 초안을 평가해, 대상 기업 프로필 대비 독자 적합성과 문화적·정치적·평판 리스크를 판단합니다. writer를 호출합니다. 트리거 예: \\\"evaluate this post\\\", \\\"cultural risk\\\", \\\"is this safe to post\\\", \\\"review my linkedin draft\\\", \\\"employer risk\\\" (이 게시글 평가해줘, 문화적 리스크 확인, 올려도 안전한지 봐줘, 링크드인 초안 검토)."
 ---
 
 > **구직 폴더(`{user_dir}`) 확인:** 먼저 현재 작업 디렉터리에서 `CareerLoop/` 폴더(또는 한 단계 위·아래)를 찾아 그 폴더가 들어 있는 디렉터리를 `{user_dir}`로 쓴다. 홈 디렉터리 전체를 검색하지 않는다. 작업 디렉터리에서 찾지 못하면 사용자에게 경로를 묻고, 그래도 없으면 `/careerloop:launch`를 안내한다.

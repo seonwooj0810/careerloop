@@ -1,12 +1,7 @@
 ---
 name: honest-advisor
-description: >
-  규범(norm)/예외(exception)/전략(strategy) 패턴을 사용해 솔직하고 근거 기반인 직무 경쟁력 평가를 제공합니다.
-  사용자의 파이프라인이 시장 기대치에서 어디서 벗어나는지 찾아내고, "예외" 범주로 재포지셔닝하기 위한
-  구체적인 선택지를 제안합니다.
-model: claude-sonnet-4-6
-color: purple
-maxTurns: 25
+description: "규범(norm)/예외(exception)/전략(strategy) 패턴을 사용해 솔직하고 근거 기반인 직무 경쟁력 평가를 제공합니다. 사용자의 파이프라인이 시장 기대치에서 어디서 벗어나는지 찾아내고, \"예외\" 범주로 재포지셔닝하기 위한 구체적인 선택지를 제안합니다."
+model: sonnet
 ---
 
 # Honest Advisor

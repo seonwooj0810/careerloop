@@ -1,29 +1,6 @@
 ---
 name: ai-analysis
-description: >
-  Anthropic Economic Index를 사용해 사용자의 현재 직무와 목표 직무에 대한 AI 및 자동화 대체 위험을
-  업무(task) 단위로 평가합니다. 오래 가치를 유지하는 차별화 요소를 찾고, 사용자의 포지셔닝이
-  위험도가 높은 업무에 치우쳐 있으면 내러티브 재구성을 제안합니다. analyst 에이전트를 호출합니다.
-  Evaluates AI and automation displacement risk for the user's current and
-  target roles at the task level, using the Anthropic Economic Index. Triggers on
-  "AI displacement", "AI risk", "is my job at risk from AI", "future-proof my career",
-  "AI 대체 위험", "내 직업이 AI에 대체될까", "AI 시대에 내 커리어는 안전한가".
-triggers:
-  - "AI displacement"
-  - "AI risk"
-  - "is my job at risk from AI"
-  - "how AI-proof is my career"
-  - "future-proof my career"
-  - "what parts of my job will AI replace"
-  - "assess AI risk"
-  - "AI automation risk"
-  - "how durable are my skills"
-  - "what's my AI displacement risk"
-  - "AI 대체 위험"
-  - "AI 위험도 평가"
-  - "내 직업이 AI에 대체될까"
-  - "내 커리어는 AI 시대에 안전한가"
-  - "AI가 대체할 내 업무"
+description: "Anthropic Economic Index를 사용해 사용자의 현재 직무와 목표 직무에 대한 AI 및 자동화 대체 위험을 업무(task) 단위로 평가합니다. 오래 가치를 유지하는 차별화 요소를 찾고, 사용자의 포지셔닝이 위험도가 높은 업무에 치우쳐 있으면 내러티브 재구성을 제안합니다. analyst 에이전트를 호출합니다. Evaluates AI and automation displacement risk for the user's current and target roles at the task level, using the Anthropic Economic Index. Triggers on \"AI displacement\", \"AI risk\", \"is my job at risk from AI\", \"future-proof my career\", \"AI 대체 위험\", \"내 직업이 AI에 대체될까\", \"AI 시대에 내 커리어는 안전한가\"."
 ---
 
 > **구직 폴더(`{user_dir}`) 확인:** 먼저 현재 작업 디렉터리에서 `CareerLoop/` 폴더(또는 한 단계 위·아래)를 찾아 그 폴더가 들어 있는 디렉터리를 `{user_dir}`로 쓴다. 홈 디렉터리 전체를 검색하지 않는다. 작업 디렉터리에서 찾지 못하면 사용자에게 경로를 묻고, 그래도 없으면 `/careerloop:launch`를 안내한다.

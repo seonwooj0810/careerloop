@@ -1,32 +1,6 @@
 ---
 name: pipeline-status
-description: >
-  CareerLoop 파이프라인 상태 페이지를 생성합니다. 진행 중인 모든 지원(건),
-  집중/추천 직무, 종료된 결과, 패스한 직무를 필터링하고 접을 수 있는 표로 보여주며
-  지원 타임라인이 내장되어 있습니다.
-  {user_dir}/CareerLoop/pipeline-status.html(및 pipeline-data.js,
-  timeline.html)을 작성하고 브라우저에서 엽니다. tracker.json,
-  recommendations.json, passed.json을 읽으며 요청할 때마다 항상 최신 스냅샷을
-  만들고, /careerloop:setup-schedule로 매일 밤 갱신하도록 예약할 수도 있습니다.
-  /careerloop:pipeline-status로도 호출할 수 있습니다.
-  트리거 예: "show my pipeline status", "generate pipeline status page",
-  "refresh pipeline dashboard", "show me my pipeline", "pipeline status"
-  (파이프라인 상태 보여줘, 파이프라인 현황 페이지 생성, 대시보드 새로고침).
-triggers:
-  - "show my pipeline status"
-  - "generate pipeline status page"
-  - "refresh pipeline dashboard"
-  - "show me my pipeline"
-  - "open the pipeline status page"
-  - "pipeline status"
-  - "regenerate pipeline status"
-  - "/careerloop:pipeline-status"
-  - "/pipeline-status"
-  - "파이프라인 현황 보여줘"
-  - "파이프라인 상태 페이지 만들어줘"
-  - "파이프라인 대시보드 새로고침"
-  - "내 파이프라인 보여줘"
-  - "파이프라인 상태 페이지 열어줘"
+description: "CareerLoop 파이프라인 상태 페이지를 생성합니다. 진행 중인 모든 지원(건), 집중/추천 직무, 종료된 결과, 패스한 직무를 필터링하고 접을 수 있는 표로 보여줍니다. {user_dir}/CareerLoop/pipeline-status.html과 pipeline-data.js를 작성합니다. tracker.json, recommendations.json, passed.json을 읽으며 요청할 때마다 항상 최신 스냅샷을 만들고. /careerloop:pipeline-status로도 호출할 수 있습니다. 트리거 예: \"show my pipeline status\", \"generate pipeline status page\", \"refresh pipeline dashboard\", \"show me my pipeline\", \"pipeline status\" (파이프라인 상태 보여줘, 파이프라인 현황 페이지 생성, 대시보드 새로고침)."
 ---
 
 > **구직 폴더(`{user_dir}`) 확인:** 먼저 현재 작업 디렉터리에서 `CareerLoop/` 폴더(또는 한 단계 위·아래)를 찾아 그 폴더가 들어 있는 디렉터리를 `{user_dir}`로 쓴다. 홈 디렉터리 전체를 검색하지 않는다. 작업 디렉터리에서 찾지 못하면 사용자에게 경로를 묻고, 그래도 없으면 `/careerloop:launch`를 안내한다.
@@ -154,8 +128,6 @@ span.dash  { color: #d1d5db; }
 .no-data   { padding: 32px 8px; color: #9ca3af; font-size: 12px; }
 .badge[data-next] { cursor: help; }
 #status-tip { position: fixed; z-index: 50; max-width: 300px; background: #1a1a1a; color: #f9fafb; font-size: 11px; line-height: 1.45; padding: 8px 10px; border-radius: 6px; box-shadow: 0 6px 18px rgba(0,0,0,0.22); pointer-events: none; display: none; }
-.tl-embed { width: 100%; border: 0.5px solid #e5e7eb; border-radius: 8px; margin-bottom: 1px; overflow: hidden; }
-iframe#tl-frame { display: block; width: 100%; height: 450px; border: 0; }
 </style>
 </head>
 <body>
@@ -163,9 +135,6 @@ iframe#tl-frame { display: block; width: 100%; height: 450px; border: 0; }
 <div class="page-head">
   <h1>구직 — 파이프라인 상태</h1>
   <p class="meta">{{USER_NAME}} &nbsp;·&nbsp; <span class="stamp" id="gen-stamp">불러오는 중…</span></p>
-</div>
-<div class="tl-embed">
-  <iframe id="tl-frame" src="timeline.html" title="지원 파이프라인 타임라인" scrolling="no" loading="lazy"></iframe>
 </div>
 <div class="summary">
   <span class="chip chip-active" id="chip-active">— 진행 중</span>
@@ -191,13 +160,6 @@ iframe#tl-frame { display: block; width: 100%; height: 450px; border: 0; }
     <option value="5">5만</option>
   </select>
 </div>
-<script>
-(function(){
-  var f=document.getElementById('tl-frame');
-  function fit(){try{var d=f.contentDocument||f.contentWindow.document;var h=Math.max(d.body.scrollHeight,d.documentElement.scrollHeight);if(h)f.style.height=(h+8)+'px';}catch(e){}}
-  f.addEventListener('load',function(){fit();setTimeout(fit,150);setTimeout(fit,600);});
-})();
-</script>
 <table>
 <colgroup>
   <col class="col-co"><col class="col-role"><col class="col-stars">
@@ -221,7 +183,7 @@ function durationLabel(d){if(d===null)return null;if(d===0)return '<1d';if(d<14)
 function parsePriority(p){if(!p&&p!==0)return 0;if(typeof p==='number')return Math.min(5,Math.max(0,Math.round(p)));var s=String(p).toLowerCase();if(s==='critical')return 5;if(s==='high')return 4;if(s==='medium'||s==='normal')return 3;if(s==='low')return 2;return 0;}
 function isOverdue(d){if(!d)return false;try{var dt=new Date(d+'T00:00:00'),t=new Date();t.setHours(0,0,0,0);return dt<=t;}catch(e){return false;}}
 function getBaseUrl(u){if(!u||u==='#')return null;try{return new URL(u).origin;}catch(e){return null;}}
-function stars(n){if(!n)return '<span class="dash">–</span>';var s='';for(var i=1;i<=5;i++)s+='<span style="color:'+(i<=n?'#f59e0b':'#e5e7eb')+'">&#9733;</span>';return '<span class="stars">'+s+'</span>';}
+function stars(n){if(!n)return '<span class="dash">–</span>';var s='';for(var i=1;i<=5;i++)s+='<span style="color:'+(i<=n?'#f59e0b':'#e5e7eb')+'">★</span>';return '<span class="stars">'+s+'</span>';}
 var BL={applied:'지원 완료',referred:'추천받음',phone_screen:'전화 스크리닝',screen:'전화 스크리닝',interview:'면접',executive_round_scheduled:'임원 면접 예정',executive_round_complete:'임원 면접 완료',offer:'오퍼',accepted:'수락',ghosted:'무응답',rejected:'불합격',withdrawn:'철회',declined_by_candidate:'거절',expired:'만료',considering:'검토 중',recommended:'추천',pending_decision:'추천',pass:'패스'};
 var BC={applied:'b-applied',referred:'b-referred',phone_screen:'b-screen',screen:'b-screen',interview:'b-interview',executive_round_scheduled:'b-exec',executive_round_complete:'b-exec',offer:'b-offer',accepted:'b-screen',ghosted:'b-ghosted',rejected:'b-rejected',withdrawn:'b-withdrawn',declined_by_candidate:'b-declined',expired:'b-expired',considering:'b-considering',recommended:'b-rec',pending_decision:'b-rec',pass:'b-pass'};
 function badge(s,next){var attr=next?' data-next="'+esc(next)+'"':'';return '<span class="badge '+(BC[s]||'b-applied')+'"'+attr+'>'+(BL[s]||s)+'</span>';}
@@ -297,7 +259,7 @@ function render(){
     var sr=ROWS.filter(function(r){return r.sec===sec;});
     if(!sr.length)return;
     var col=COLLAPSED[sec];
-    html+='<tr class="section-hdr'+(col?' collapsed':'')+'" data-sec="'+sec+'"><td colspan="6"><span class="caret">&#9662;</span>'+SL[sec]+' ('+sr.length+')</td></tr>';
+    html+='<tr class="section-hdr'+(col?' collapsed':'')+'" data-sec="'+sec+'"><td colspan="6"><span class="caret">▾</span>'+SL[sec]+' ('+sr.length+')</td></tr>';
     sr.forEach(function(row){
       var co=row.cUrl?'<a class="co" href="'+row.cUrl+'" target="_blank">'+esc(row.company)+'</a>':'<span class="co">'+esc(row.company)+'</span>';
       var roleSpan='<span class="'+(row.needsAction?'role-bold':'role-plain')+'">'+esc(row.role)+'</span>';
@@ -359,7 +321,7 @@ document.getElementById('tbody').addEventListener('click',function(e){
 var tipEl=document.getElementById('status-tip');
 function positionTip(e){
   var x=e.clientX+14,y=e.clientY+14;
-  var maxX=window.innerWidth-310,maxY=window.innerHeight-90;
+  var maxX=innerWidth-310,maxY=innerHeight-90;
   if(x>maxX)x=e.clientX-314;
   if(y>maxY)y=e.clientY-40;
   tipEl.style.left=x+'px';
@@ -387,29 +349,15 @@ document.getElementById('tbody').addEventListener('mouseout',function(e){
 
 ---
 
-## 5. 내장 타임라인 생성
+## 5. 파일 위치 안내
 
-사용자의 데이터 디렉터리를 대상으로 플러그인의 타임라인 생성기를 실행합니다.
+생성한 `{user_dir}/CareerLoop/pipeline-status.html`의 경로를 사용자에게 알려 브라우저로 열게 합니다.
 
-```bash
-python3 {plugin_dir}/scripts/build_timeline.py {user_dir}/CareerLoop
-```
-
-이 스크립트는 `tracker.json`(분할된 `detail_file`/`contacts_file` 스키마를 준수)을 읽고 `{user_dir}/CareerLoop/timeline.html`을 작성하며, `pipeline-status.html`이 이를 iframe으로 내장합니다.
-
----
-
-## 6. 브라우저에서 열기
-
-```bash
-python3 -c "import webbrowser, os; webbrowser.open('file://' + os.path.abspath('{user_dir}/CareerLoop/pipeline-status.html'))"
-```
-
-## 7. 확인
+## 6. 확인
 
 ```
 파이프라인 상태 페이지 생성 완료 → {user_dir}/CareerLoop/pipeline-status.html
-브라우저에서 여는 중입니다.
+브라우저로 열어 확인하세요.
 ```
 
 파일이 이미 있으면 덮어씁니다. 항상 새로운 스냅샷입니다.
@@ -420,5 +368,5 @@ python3 -c "import webbrowser, os; webbrowser.open('file://' + os.path.abspath('
 
 - 데이터를 절대 지어내지 않습니다. `tracker.json`, `recommendations.json`, `passed.json` 중 하나라도 없으면 사용자에게 `/careerloop:launch`를 안내하고 중단합니다.
 - `pipeline-data.js`는 JSON이 아닌 일반 JS 전역 변수 파일입니다. `export`나 ES 모듈 구문으로 감싸지 않습니다. `pipeline-status.html`은 일반 `<script src>` 태그로 이를 불러옵니다.
-- `pipeline-data.js`, `pipeline-status.html`, `timeline.html`을 `{user_dir}/CareerLoop/`에 함께 둡니다. 페이지의 iframe과 script-src 참조는 상대 경로입니다.
-- 이 스킬은 요청 시 실행하거나 `/careerloop:setup-schedule`(대시보드 새로고침 옵션)로 매일 밤 예약할 수 있으며, 어느 경로든 정확히 같은 단계를 수행합니다.
+- `pipeline-data.js`와 `pipeline-status.html`을 `{user_dir}/CareerLoop/`에 함께 둡니다. 페이지의 script-src 참조는 상대 경로입니다.
+- 이 스킬은 요청할 때마다 실행합니다.

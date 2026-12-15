@@ -1,26 +1,6 @@
 ---
 name: negotiate-offer
-description: >
-  협상 레버리지와, writer를 통한 바로 보낼 수 있는 협상 초안을 작성합니다. evaluate-offer가 저장한 OfferContext를
-  불러와 이미 알고 있는 세부 정보를 다시 수집하지 않습니다. 다음과 같은 요청에 사용합니다: "negotiate my salary",
-  "negotiate this offer", "salary counter offer", "help me negotiate", "연봉 협상 도와줘", "오퍼 협상 메시지 써줘".
-  (Produces negotiation leverage and a send-ready negotiation draft via
-  writer. Loads OfferContext persisted by evaluate-offer and
-  avoids re-collecting already-known details.)
-triggers:
-  - "negotiate my salary"
-  - "negotiate this offer"
-  - "raise negotiation"
-  - "promotion negotiation"
-  - "salary counter offer"
-  - "help me negotiate"
-  - "/careerloop:negotiate-offer"
-  - "연봉 협상해줘"
-  - "이 오퍼 협상하고 싶어요"
-  - "연봉 인상 협상"
-  - "승진 협상"
-  - "연봉 카운터 오퍼"
-  - "협상 도와줘"
+description: "협상 레버리지와, writer를 통한 바로 보낼 수 있는 협상 초안을 작성합니다. evaluate-offer가 저장한 OfferContext를 불러와 이미 알고 있는 세부 정보를 다시 수집하지 않습니다. 다음과 같은 요청에 사용합니다: \"negotiate my salary\", \"negotiate this offer\", \"salary counter offer\", \"help me negotiate\", \"연봉 협상 도와줘\", \"오퍼 협상 메시지 써줘\". (Produces negotiation leverage and a send-ready negotiation draft via writer. Loads OfferContext persisted by evaluate-offer and avoids re-collecting already-known details.)"
 ---
 
 > **구직 폴더(`{user_dir}`) 확인:** 먼저 현재 작업 디렉터리에서 `CareerLoop/` 폴더(또는 한 단계 위·아래)를 찾아 그 폴더가 들어 있는 디렉터리를 `{user_dir}`로 쓴다. 홈 디렉터리 전체를 검색하지 않는다. 작업 디렉터리에서 찾지 못하면 사용자에게 경로를 묻고, 그래도 없으면 `/careerloop:launch`를 안내한다.

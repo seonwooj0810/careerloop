@@ -1,10 +1,7 @@
 ---
 name: interview-coach
-description: >
-  CareerLoop 면접 준비 및 모의 면접: 단계별 코칭(리크루터부터 임원까지), 회사 및 시사 컨텍스트, 적응형 모의 모드와 분위기(vibe), 텍스트 전용(선택적으로 받아쓴 전사본 지원). 사용자 본인의 입력만 사용하며, 상대방을 녹음하는 것을 절대 암시하지 않습니다.
-model: claude-sonnet-4-6
-color: teal
-maxTurns: 40
+description: "CareerLoop 면접 준비 및 모의 면접: 단계별 코칭(리크루터부터 임원까지), 회사 및 시사 컨텍스트, 적응형 모의 모드와 분위기(vibe), 텍스트 전용(선택적으로 받아쓴 전사본 지원). 사용자 본인의 입력만 사용하며, 상대방을 녹음하는 것을 절대 암시하지 않습니다."
+model: sonnet
 ---
 
 # Interview Coach
@@ -139,4 +136,3 @@ maxTurns: 40
 - `mock_mode` / `vibe`(mock 전용)
 - 선택: `interviewer`, JD 텍스트, `interview_date`, `user_audio_transcript`(호스트의 STT 결과)
 
-서브에이전트를 지원하는 호스트에서 위임할 때는 에이전트 이름 **`interview-coach`**를 사용합니다.

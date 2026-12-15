@@ -1,15 +1,7 @@
 ---
 name: job-scout
-description: >
-  사용자의 지원 이력에서 얻은 결과 가중 신호를 사용해 채용 공고의 점수를 매기고 순위를 정합니다.
-  트래커의 search_performance와 ExperienceLibrary의 performance_weights, 그리고
-  honest-advisor/market-researcher의 전략 신호를 교차 참조해 성공 확률이 가장 높은
-  기회를 먼저 보여줍니다. search-jobs 스킬이 호출합니다.
-  (Scores and ranks job listings using outcome-weighted signals from the user's
-  application history. Invoked by the search-jobs skill.)
-model: claude-sonnet-4-6
-color: yellow
-maxTurns: 20
+description: "사용자의 지원 이력에서 얻은 결과 가중 신호를 사용해 채용 공고의 점수를 매기고 순위를 정합니다. 트래커의 search_performance와 ExperienceLibrary의 performance_weights, 그리고 honest-advisor/market-researcher의 전략 신호를 교차 참조해 성공 확률이 가장 높은 기회를 먼저 보여줍니다. search-jobs 스킬이 호출합니다. (Scores and ranks job listings using outcome-weighted signals from the user's application history. Invoked by the search-jobs skill.)"
+model: sonnet
 ---
 
 # Job Scout
